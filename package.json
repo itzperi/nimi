@@ -1,0 +1,20 @@
+{
+  "name": "firebot-seo-hub",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "astro dev",
+    "preview:build": "node scripts/build.mjs preview",
+    "build": "node scripts/build.mjs production",
+    "gate": "node scripts/gate.mjs",
+    "og": "node scripts/og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "4.3.14",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "astro": "5.18.2",
+    "sharp": "0.35.5"
+  }
+}

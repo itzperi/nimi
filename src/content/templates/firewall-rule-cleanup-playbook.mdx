@@ -1,0 +1,50 @@
+---
+title: "Firewall rule cleanup playbook (free) | Firebot AI"
+h1: "Firewall rule cleanup playbook"
+description: "A free firewall rule cleanup playbook in six stages: prepare, sort, ask owners, disable, delete and keep it clean. Includes a decision log."
+primary_keyword: firewall rule cleanup playbook
+secondary_keywords: [firewall cleanup template, firewall rule decommissioning]
+cluster: rule-hygiene
+funnel_stage: mofu
+answer: "A firewall rule cleanup playbook is a repeatable set of steps for removing rules nobody needs without breaking the ones people do. This playbook has six stages, from backing up the configuration to scheduling the next review, and a decision log that records who agreed to each removal and when."
+summary: "Six stages from backup to deletion, with a decision log."
+asset: firewall-rule-cleanup-playbook.docx
+sources:
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3, April 2026", url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-cleanup/, /guides/firewall-rule-review/, /vendors/cisco/asa-access-lists/]
+cta_primary: pilot
+cta_secondary: tpl_audit_checklist
+faq:
+  - q: "How many rules should we clean up at once?"
+    a: "Few enough that you can tell which one caused a problem. Group rules for the same application or zone pair, disable them together, and wait before starting the next group."
+  - q: "What if a rule has no owner?"
+    a: "Ask the owner of the destination system. If nobody claims it after one escalation, follow a default your team has agreed in advance, such as disabling the rule on a stated date with a rollback ready."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## The playbook, stage by stage
+
+Work through it for one firewall or one zone pair at a time. Each step says what "done" looks like, so two people can share the work.
+
+<TemplateTable name="cleanup-playbook" />
+
+<LeadForm asset="firewall-rule-cleanup-playbook" file="/downloads/firewall-rule-cleanup-playbook.docx" heading="Get the Word version" label="Get the playbook" />
+
+The Word version adds a column for date and initials, and a decision log with one line per rule.
+
+## Why disable before you delete?
+
+A disabled rule can be turned back on in seconds, in its original position, with its original comment. A deleted rule has to be rebuilt from a backup by someone who may not know why it was there. The waiting period costs nothing: a disabled rule allows no traffic, so the risk has already gone.
+
+## How do you get answers from rule owners?
+
+Ask a question that is easy to answer. "Do you still need rule 112?" means nothing to an application owner. This does:
+
+> Rule 112 lets the old reporting server (10.20.14.3) reach the finance database. It was last used on 4 March. We plan to turn it off on 20 January. If you still need it, reply with what uses it. If something stops working after that date, call us and we will turn it back on.
+
+It says what the rule does in their terms, gives a date, and tells them what happens if they are wrong.

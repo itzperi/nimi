@@ -1,0 +1,10 @@
+{
+  "tpl_change_request": { "text": "Get the firewall change request template", "to": "/templates/firewall-change-request/", "pitch": "Every field an approver needs, with a worked example." },
+  "tpl_audit_checklist": { "text": "Download the firewall audit checklist", "to": "/templates/firewall-audit-checklist/", "pitch": "28 checks with the evidence to collect for each." },
+  "tpl_cleanup": { "text": "Get the rule cleanup playbook", "to": "/templates/firewall-rule-cleanup-playbook/", "pitch": "Six stages, from export to deletion, with a decision log." },
+  "tpl_audit_evidence": { "text": "Get the audit evidence pack", "to": "/templates/firewall-audit-evidence-pack/", "pitch": "An evidence register mapped to PCI DSS, NIST and Cyber Essentials." },
+  "pilot": { "text": "Get a free firewall rule review", "link": "pilot", "event": "pilot_click", "pitch": "Tell the Firebot AI team about your rule base and ask for a review." },
+  "demo": { "text": "See Firebot AI make a change live", "link": "demo", "event": "demo_click", "pitch": "Bring a real change request and watch each step." },
+  "sandbox": { "text": "Try the sandbox", "link": "sandbox", "event": "demo_click", "pitch": "Look around the product yourself." },
+  "newsletter": { "text": "Get one practical firewall tip a month", "to": "/newsletter/", "pitch": "One tip, one vendor change, one compliance note." }
+}

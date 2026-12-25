@@ -1,0 +1,7 @@
+---
+/* Renders template content from src/data/templates, the same source the downloadable files are built from. */
+const all = import.meta.glob('../data/templates/*.json', { eager: true }) as any;
+const { name } = Astro.props;
+const data = all[`../data/templates/${name}.json`].default;
+---
+{data.groups.map((g: any) => <><h3>{g.name}</h3><div class="scroll" tabindex="0" role="region" aria-label={g.name}><table><thead><tr>{data.columns.map((c: string) => <th scope="col">{c}</th>)}</tr></thead><tbody>{g.rows.map((r: string[]) => <tr>{r.map((x, i) => i === 0 ? <th scope="row">{x}</th> : <td>{x}</td>)}</tr>)}</tbody></table></div></>)}

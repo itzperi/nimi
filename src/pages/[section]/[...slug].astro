@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import A from '../../components/A.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import AuthorCard from '../../components/AuthorCard.astro';
+import CTABand from '../../components/CTABand.astro';
+import FAQ from '../../components/FAQ.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import CompareTable from '../../components/CompareTable.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import Note from '../../components/Note.astro';
+import RuleOrder from '../../components/RuleOrder.astro';
+import StepList from '../../components/StepList.astro';
+import TemplateTable from '../../components/TemplateTable.astro';
+import TOC from '../../components/TOC.astro';
+import UpdatedDate from '../../components/UpdatedDate.astro';
+import sections from '../../data/sections.json';
+import { allPages, human, slugOf, tagOwn, PREVIEW } from '../../lib/content';
+import { pageSchema } from '../../lib/schema';
+export async function getStaticPaths() {
+  return (await allPages()).map((p) => ({ params: { section: p.section, slug: p.entry.id }, props: p }));
+}
+const { section, entry, url } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const sec = (sections as any)[section] ?? { name: 'Research' };
+const crumbs = [{ name: 'Home', url: '/' }, { name: sec.name, url: `/${section}/` }, { name: d.h1, url }];
+const toc = headings.filter((h) => h.depth === 2);
+if (d.faq.length) toc.push({ depth: 2, slug: 'faq', text: 'Frequently asked questions' });
+const slug = slugOf(url);
+const quietType = ['compare', 'compliance'].includes(section);
+---
+<Base title={d.title} description={d.description} path={url} og={`${section}-${entry.id.replace(/\//g, '-')}`} type="article" cluster={d.cluster} stage={d.funnel_stage} slug={slug} crumbs={crumbs}
+  schema={await pageSchema(section, entry, url, crumbs)} sticky={section === 'templates' ? d.cta_secondary : d.cta_primary} prompt={d.funnel_stage === 'tofu' && !quietType && section !== 'templates' ? [d.cta_primary, d.cta_secondary].find((k) => k.startsWith('tpl_')) : undefined}>
+<article class="wrap">
+  <h1>{d.h1}</h1>
+  <div class="cols"><div>
+    <AnswerBox text={d.answer} />
+    <p class="meta"><UpdatedDate date={d.updated} />{d.applies_to && <>. Applies to {d.applies_to}</>}</p>
+    {PREVIEW && d.needs.length > 0 && <div class="note"><p><strong>Before this page can go live</strong></p><ul>{d.needs.map((n) => <li>{n}</li>)}</ul></div>}
+    {section !== 'templates' && <CTABand size="small" />}
+    <Content components={{ a: A, CompareTable, CTABand, LeadForm, Note, RuleOrder, StepList, TemplateTable }} />
+    {d.faq.length > 0 && <FAQ items={d.faq} />}
+    {d.sources.length > 0 && <section class="sources"><h2 id="sources">Sources</h2><ul>{d.sources.map((s) => <li><a href={tagOwn(s.url, d.cluster, slug)} rel="noopener">{s.title}</a>, read {human(s.date_read)}</li>)}</ul></section>}
+    <AuthorCard by={d.author} reviewer={d.reviewed_by} />
+    <RelatedLinks urls={d.related} www={d.www_link} cluster={d.cluster} slug={slug} />
+  </div>
+  {toc.length > 2 && <TOC items={toc} />}</div>
+</article>
+<CTABand size="band" />
+</Base>

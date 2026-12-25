@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import AnswerBox from '../../components/AnswerBox.astro';
+import CTABand from '../../components/CTABand.astro';
+import UpdatedDate from '../../components/UpdatedDate.astro';
+import sections from '../../data/sections.json';
+import hubFaq from '../../data/hub-faq.json';
+import { SECTIONS, allPages, isPublished } from '../../lib/content';
+import { hubSchema } from '../../lib/schema';
+export async function getStaticPaths() {
+  const ok = [];
+  for (const s of SECTIONS) if (await isPublished(`/${s}/`)) ok.push({ params: { section: s } });
+  return ok;
+}
+const section = Astro.params.section as keyof typeof sections;
+const s = sections[section], path = `/${section}/`;
+const items = (await allPages()).filter((p) => p.section === section);
+const faq = (hubFaq as any)[section] as { q: string; a: string }[];
+const crumbs = [{ name: 'Home', url: '/' }, { name: s.name, url: path }];
+---
+<Base title={s.title} description={s.description} path={path} og={`hub-${section}`} crumbs={crumbs} cluster={section} sticky={s.cta} schema={hubSchema(path, s.h1, s.description, crumbs, items.map((p) => ({ url: p.url, name: p.entry.data.h1 })))}>
+<div class="wrap"><h1>{s.h1}</h1><div class="cols"><div>
+  <AnswerBox text={s.answer} />
+  <ul class="list">{items.map((p) => <li><a href={p.url}>{p.entry.data.h1}</a><p>{p.entry.data.summary}</p><UpdatedDate date={p.entry.data.updated} /></li>)}</ul>
+  <CTABand size="mid" primary={s.cta} cluster={section} />
+  <section class="faq"><h2 id="faq">Frequently asked questions</h2>{faq.map((f) => <><h3>{f.q}</h3><p>{f.a}</p></>)}</section>
+</div></div></div>
+</Base>

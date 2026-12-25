@@ -1,0 +1,8 @@
+---
+import { allPages, wwwLink } from '../lib/content';
+const { urls, www, cluster, slug } = Astro.props;
+const pages = await allPages();
+const found = urls.map((u: string) => pages.find((p) => p.url === u)).filter(Boolean);
+---
+<section><h2 id="related">Read next</h2><ul class="list">{found.map((p: any) => <li><a href={p.url}>{p.entry.data.h1}</a><p>{p.entry.data.summary}</p></li>)}
+<li><a href={wwwLink(www, cluster, slug)}>How Firebot AI handles firewall changes</a><p>The product page on the main Firebot AI site.</p></li></ul></section>

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { allPages, PREVIEW } from '../../lib/content';
+import { authorSchema } from '../../lib/schema';
+export async function getStaticPaths() {
+  return (await getCollection('authors', (a) => PREVIEW || a.data.confirmed)).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const path = `/authors/${a.id}/`;
+const mine = (await allPages()).filter((p) => p.entry.data.author === a.id || p.entry.data.reviewed_by === a.id);
+const crumbs = [{ name: 'Home', url: '/' }, { name: a.data.name, url: path }];
+---
+<Base title={`${a.data.name} | Firebot AI`} description={`${a.data.name}, ${a.data.role} at Firebot AI: guides written and reviewed.`} path={path} crumbs={crumbs} noindex={!a.data.confirmed} schema={await authorSchema(a.id, crumbs)}>
+<div class="wrap"><h1>{a.data.name}</h1><p>{a.data.role}{a.data.years ? `, ${a.data.years} years in network security` : ''}</p><p>{a.data.bio}</p>
+{a.data.linkedin && <p><a href={a.data.linkedin}>LinkedIn profile</a></p>}
+<h2>Guides written or reviewed</h2><ul class="list">{mine.map((p) => <li><a href={p.url}>{p.entry.data.h1}</a></li>)}</ul></div>
+</Base>

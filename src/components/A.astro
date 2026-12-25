@@ -1,0 +1,10 @@
+---
+/* Markdown links. Links to pages that are not published yet render as plain text, so a partial launch has no broken links. */
+import { isPublished, pageByUrl, slugOf, tagOwn } from '../lib/content';
+const { href = '', ...rest } = Astro.props;
+const here = await pageByUrl(Astro.url.pathname);
+const internal = href.startsWith('/') && !href.startsWith('/downloads/');
+const show = !internal || (await isPublished(href));
+const url = tagOwn(href, here?.entry.data.cluster, slugOf(Astro.url.pathname));
+---
+{show ? <a href={url} {...rest}><slot /></a> : <slot />}

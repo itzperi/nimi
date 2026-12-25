@@ -1,0 +1,107 @@
+---
+title: "Palo Alto firewall rule guide with examples | Firebot AI"
+h1: "Palo Alto firewall rules: create, test and clean up"
+description: "How to create a Palo Alto firewall rule in the web interface and CLI, test which rule matches, and find unused rules. Checked on PAN-OS 11.1."
+primary_keyword: palo alto firewall rule
+secondary_keywords: [palo alto security policy, pan-os security rule, palo alto unused rules]
+cluster: vendor-how-to
+funnel_stage: tofu
+answer: "A Palo Alto firewall rule, called a Security policy rule, allows or blocks sessions based on zone, address, user, application and service. Rules are checked from top to bottom and the first match wins. If nothing matches, default rules allow traffic within a zone and deny traffic between zones."
+applies_to: "Palo Alto Networks PAN-OS 11.1 (web interface and CLI)"
+summary: "Create, test and retire Security policy rules on PAN-OS 11.1."
+sources:
+  - { title: "PAN-OS 11.1 Administrator's Guide, Security Policy", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/security-policy", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, Create a Security Policy Rule", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/security-policy/create-a-security-policy-rule", date_read: 2026-12-25 }
+  - { title: "Palo Alto Networks, Network Security: Security Policy Rules", url: "https://docs.paloaltonetworks.com/network-security/security-policy/administration/security-rules", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, View Policy Rule Usage", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/view-policy-rule-usage", date_read: 2026-12-25 }
+  - { title: "Palo Alto Networks Knowledge Base, View, create and delete security policies on the CLI", url: "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClaCCAS", date_read: 2026-12-25 }
+  - { title: "Palo Alto Networks Knowledge Base, Test security, NAT and PBF rules via the CLI", url: "https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClQSCA0", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-cleanup/, /glossary/next-generation-firewall/, /vendors/cisco/asa-access-lists/]
+cta_primary: tpl_cleanup
+cta_secondary: pilot
+needs: ["An engineer to run each step on a PAN-OS 11.1 lab device and add our own web interface screenshots", "Check differences in PAN-OS 12.x before stating that the page covers it"]
+faq:
+  - q: "What does application-default mean in a Palo Alto rule?"
+    a: "It is a service setting that allows the applications in the rule only on their standard ports. Palo Alto Networks recommends it unless you need a stricter list of ports."
+  - q: "Why does traffic within the same zone pass without a rule?"
+    a: "Because of a predefined default rule that allows traffic within a zone. You can override it to change the action or turn on logging."
+  - q: "Is a rule live as soon as I click OK?"
+    a: "No. PAN-OS saves it to the candidate configuration. It takes effect after you commit."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+<Note>
+
+Names and addresses below are examples. Export a configuration snapshot first and test in a lab or a change window.
+
+</Note>
+
+## How do you create a security rule in the web interface?
+
+<StepList>
+
+1. Go to **Policies > Security** and click **Add**.
+2. On **General**, enter a **name** with the ticket number, and a description with the owner.
+3. On **Source**, choose the **source zone** and address. Add a user if the rule is for people instead of systems.
+4. On **Destination**, choose the **destination zone** and address. If you use NAT, the rule needs the zone after translation and the address before it.
+5. On **Application**, add the applications to allow.
+6. On **Service/URL Category**, leave the service as **application-default**.
+7. On **Actions**, set the action, keep **Log at Session End** on, and attach security profiles.
+8. Move the rule above any broader rule that would match first.
+9. Click **Commit**.
+
+</StepList>
+
+## How do you create a security rule in the CLI?
+
+```
+configure
+set rulebase security rules CHG-10482 from APP to DATA source 10.20.14.8 destination 10.50.4.10 application postgres service application-default action allow
+set rulebase security rules CHG-10482 description "Owner: Payments Platform. Review 2027-06"
+commit
+exit
+```
+
+New rules go to the bottom of the list, so check the position before you commit.
+
+## How do you check which rule matches?
+
+In the web interface, go to **Device > Troubleshooting** and choose **Security Policy Match**. In the CLI:
+
+```
+test security-policy-match from APP to DATA source 10.20.14.8 destination 10.50.4.10 destination-port 5432 protocol 6 application postgres
+```
+
+Protocol 6 is TCP and 17 is UDP. Always give the zones. Palo Alto Networks warns that without them the test can return rules for zones your addresses do not belong to. Add `show-all yes` to see every rule that could match, which is a quick way to spot shadowing.
+
+Test one flow that should be allowed and one that should not.
+
+<CTABand />
+
+## How do you find unused rules?
+
+Check that **Policy Rule Hit Count** is enabled under **Device > Setup > Management**. The Policies page then shows a hit count, a last hit and a first hit for each rule.
+
+Three details affect how you read them:
+
+- Counts persist through reboots and upgrades, until someone resets them or renames the rule
+- Counts are not synchronised between firewalls in a high availability pair, so check both or use Panorama
+- A reset cannot be undone, because the old numbers are not kept
+
+Then follow the usual order: confirm with the owner, **disable** the rule, wait a full business cycle, delete it. The [rule cleanup guide](/guides/firewall-rule-cleanup/) has the full steps.
+
+## What mistakes are common?
+
+- **Allowing a port instead of an application.** The rule then permits anything that uses that port.
+- **Setting the service to any** alongside a named application, which allows the application on every port.
+- **Mixing up NAT addresses and zones.** Before-translation address, after-translation zone.
+- **Assuming the default rules are logged.** Check them. Override the interzone default and turn on logging if you want to see what it drops.
+- **Forgetting to commit,** or committing someone else's half-finished edits along with yours. Look at the change preview first.
+
+## How do you do this across many firewalls?
+
+Panorama can manage shared rules for groups of Palo Alto Networks firewalls. Agree which rules live in Panorama and which stay local, because a rule in the wrong place is hard to spot from the firewall. For estates with several vendors, see [what NSPM tools do](/learn/what-is-nspm/).

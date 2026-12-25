@@ -1,0 +1,82 @@
+---
+title: "Network security policy management (NSPM) explained"
+h1: "What is network security policy management (NSPM)?"
+description: "Network security policy management (NSPM) explained: what the tools do, who needs one, what they miss, and how to choose without buying too much."
+primary_keyword: network security policy management
+secondary_keywords: [nspm, nspm tools, firewall policy management]
+cluster: nspm
+funnel_stage: mofu
+answer: "Network security policy management (NSPM) is the practice, and the software, of controlling firewall and network access rules across many devices from one place. NSPM tools collect rules from different vendors, show which paths are open, flag risky or unused rules, manage changes, and produce reports for audits."
+summary: "What the tools do, who needs one, and what to ask before buying."
+sources:
+  - { title: "Tufin home page", url: "https://www.tufin.com/", date_read: 2026-12-25 }
+  - { title: "Tufin, SecureChange+ solution brief page", url: "https://www.tufin.com/resources/solution-brief/securechange", date_read: 2026-12-25 }
+  - { title: "AlgoSec Horizon FireFlow product page", url: "https://www.algosec.com/products/fireflow", date_read: 2026-12-25 }
+  - { title: "AlgoSec Horizon Security Analyzer product page", url: "https://www.algosec.com/products/firewall-analyzer", date_read: 2026-12-25 }
+  - { title: "FireMon Security Manager product page", url: "https://www.firemon.com/products/security-manager", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+related: [/learn/automation-vs-autonomy/, /compare/tufin-vs-algosec-vs-firemon/, /guides/firewall-rule-review/]
+cta_primary: pilot
+cta_secondary: tpl_audit_checklist
+faq:
+  - q: "Is NSPM the same as a firewall manager?"
+    a: "No. A vendor's own manager, such as FortiManager or Panorama, configures that vendor's firewalls in depth. NSPM tools sit above several vendors and focus on what the combined rules allow, how they change and whether they meet policy."
+  - q: "Do small companies need NSPM software?"
+    a: "Often not. With a handful of firewalls from one vendor, an export, a spreadsheet and a disciplined change process do the job. The case gets stronger with several vendors, frequent changes or regular audits."
+  - q: "What is security policy orchestration?"
+    a: "It is the change side of NSPM: taking an access request, working out which devices need a rule, checking the risk, and making the change across all of them in the right order."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What does network security policy management cover?
+
+Five jobs, which most tools group in a similar way:
+
+1. **Visibility.** Collect rules from every firewall and show them in one format.
+2. **Path analysis.** Answer "can this system reach that one, and which devices decide?"
+3. **Rule hygiene.** Find unused, shadowed, redundant and overly broad rules.
+4. **Change management.** Take a request, design the rule, check the risk, get approval and deploy.
+5. **Compliance reporting.** Compare rules with a policy or standard and keep a history.
+
+The first three tell you about the network. The fourth alters it. That difference matters when you choose, because many teams buy for the fourth and spend the first year on the first three.
+
+## Why is it hard without a tool?
+
+Take one request: let a reporting server read a database in another site. Someone has to find the path between them, which may cross three firewalls from two vendors. Each needs a rule in its own syntax and in the right position. One may already allow the traffic. Then it needs testing, and an entry in the record for each device.
+
+None of that is difficult. It is slow and it repeats, and mistakes come from the repetition.
+
+## Who sells NSPM tools?
+
+Tufin, AlgoSec and FireMon are the long-established names, and Skybox Security was another until it [closed in February 2025](/compare/skybox-alternatives/). All three describe products that cover policy visibility, rule analysis, change automation and compliance reporting. Our [three-way comparison](/compare/tufin-vs-algosec-vs-firemon/) sets out what each says on its own site.
+
+Newer products, including Firebot AI, start from the change instead of the map. They use AI agents to take a request through to deployment. Established vendors are adding agents as well, so the line between the two groups is getting thinner. The article on [agentic AI in network security](/learn/agentic-ai-network-security/) covers what that means.
+
+<CTABand />
+
+## When do you need NSPM software?
+
+<CompareTable caption="Signs that a spreadsheet is still enough, and signs that it is not" head={["Question", "Spreadsheet is fine", "Look at a tool"]} rows={[
+["How many firewalls?", "A few, one vendor", "Dozens, or several vendors"],
+["How many changes?", "A few a week", "Requests wait in a queue"],
+["Can you trace a path?", "Yes, from memory", "It takes an afternoon"],
+["How are audits?", "A day of exports", "Weeks of collecting"],
+["Who knows the rules?", "More than one person", "One person, who is on holiday"]
+]} />
+
+## What should you ask before buying?
+
+- Which of our exact models and versions do you support, for reading and for making changes? They are often different lists.
+- How long until the network map is right, and who has to do the work?
+- What happens when a change fails halfway through three firewalls?
+- Can we see the audit record of one real change?
+- How is it priced: by device, by rule, by change?
+- What does it cost to leave, and what can we export?
+
+## What does NSPM not fix?
+
+It does not decide who should have access. It does not find the owner of a rule from 2016. And it will not make people use the process: if the quick way round is a phone call to a friendly engineer, a tool records the changes it is told about and misses the rest. Sort out the [request process](/guides/firewall-change-request-process/) first, or at the same time.

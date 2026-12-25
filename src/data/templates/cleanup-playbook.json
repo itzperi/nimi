@@ -1,0 +1,33 @@
+{
+  "columns": ["Step", "What to do", "Done when"],
+  "groups": [
+    { "name": "Stage 1: Prepare", "rows": [
+      ["Pick the scope", "Choose one firewall or one zone pair, not the whole estate", "Scope is written on the ticket"],
+      ["Back up", "Save the running configuration and note how to restore it", "Backup reference is on the ticket"],
+      ["Check the counters", "Find out when hit counts were last reset, by a person or a reboot", "Reset date is recorded"]
+    ] },
+    { "name": "Stage 2: Export and sort", "rows": [
+      ["Export the rules", "Include rule ID, order, source, destination, service, action, hits and last hit", "One row per rule in the workbook"],
+      ["Tag each rule", "Unused, shadowed, redundant, too broad, expired or keep", "No row is blank"],
+      ["Find an owner", "Use the comment, the ticket, then the destination system's owner", "Every tagged rule has a name beside it"]
+    ] },
+    { "name": "Stage 3: Ask", "rows": [
+      ["Contact owners", "Say what the rule allows, when it was last used and the date it will be disabled", "Message sent and logged"],
+      ["Record the answer", "Keep, narrow or remove, with a reason", "Decision column complete"],
+      ["Handle silence", "Escalate to the owner's manager once, then follow your agreed default", "No rule is waiting without a date"]
+    ] },
+    { "name": "Stage 4: Disable", "rows": [
+      ["Raise a change", "Group a small number of related rules in one change", "Ticket approved"],
+      ["Disable, do not delete", "Turn the rule off and leave it in place with the ticket number in its comment", "Rule shows as disabled"],
+      ["Watch", "Look for new denies that match the disabled rule", "Log search saved on the ticket"]
+    ] },
+    { "name": "Stage 5: Wait, then delete", "rows": [
+      ["Wait a full business cycle", "Cover month end, quarter end and any yearly job that used the rule", "Waiting period ended with no complaint"],
+      ["Delete", "Remove the rule and any object only it used", "Export no longer shows the rule"]
+    ] },
+    { "name": "Stage 6: Keep it clean", "rows": [
+      ["Set end dates", "Every new temporary rule gets an expiry date", "Change form requires the field"],
+      ["Schedule the next review", "Put it in the calendar with a named owner", "Date is set"]
+    ] }
+  ]
+}

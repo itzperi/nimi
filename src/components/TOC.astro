@@ -1,0 +1,4 @@
+---
+const { items } = Astro.props;
+---
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol>{items.map((h: any) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>

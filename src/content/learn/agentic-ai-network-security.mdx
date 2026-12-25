@@ -1,0 +1,90 @@
+---
+title: "Agentic AI in network security, explained | Firebot AI"
+h1: "Agentic AI in network security: what it does and where it fits"
+description: "Agentic AI in network security, in plain terms: how agents differ from chatbots, where they help with firewall work, the risks and how to start."
+primary_keyword: agentic ai network security
+secondary_keywords: [agentic ai in cybersecurity, ai agents for network security]
+cluster: agentic-ai
+funnel_stage: tofu
+answer: "Agentic AI in network security means AI systems that can plan and carry out tasks, not only answer questions. Given a goal such as granting one server access to another, an agent gathers information, chooses steps, uses tools such as firewall interfaces, checks the result, and asks a person when it reaches a limit."
+summary: "How agents differ from chatbots, where they help, and the risks."
+sources:
+  - { title: "OWASP Gen AI Security Project, LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", date_read: 2026-12-25 }
+  - { title: "Tufin press release on agentic network security", url: "https://www.tufin.com/pr/tufin-unveils-agentic-network-security-built-on-the-worlds-only-dynamic-network-connectivity-graph", date_read: 2026-12-25 }
+  - { title: "Tufin blog, five takeaways from Tufinnovate 2026", url: "https://www.tufin.com/blog/5-takeaways-from-tufinnovate-2026", date_read: 2026-12-25 }
+  - { title: "AlgoSec Horizon FireFlow product page", url: "https://www.algosec.com/products/fireflow", date_read: 2026-12-25 }
+  - { title: "Firebot AI product page", url: "https://www.firebot.co.uk/product/", date_read: 2026-12-25 }
+related: [/learn/how-autonomous-changes-stay-safe/, /learn/automation-vs-autonomy/, /learn/what-is-nspm/]
+cta_primary: newsletter
+cta_secondary: demo
+faq:
+  - q: "What is the difference between generative AI and agentic AI?"
+    a: "Generative AI produces content, such as a draft firewall rule. Agentic AI uses a model to decide on and carry out actions, such as finding the right firewall, checking the rule against policy, requesting approval and deploying it."
+  - q: "Will agentic AI replace network engineers?"
+    a: "It takes over tasks, not responsibility. Someone still has to write the policy, set the limits, approve the risky changes and answer for the result. The work moves from typing rules to deciding what the rules should achieve."
+  - q: "Can agentic AI work with our existing firewalls?"
+    a: "It depends on whether the product can read from and write to your exact models and versions. Ask for both lists, because support for reading a configuration often covers more devices than support for changing one."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What makes an AI system agentic?
+
+Four things together:
+
+1. **A goal,** not only a prompt. "Give this server access to that database" instead of "write me a rule".
+2. **Tools.** It can read a configuration, query a ticket or run a test.
+3. **A loop.** It acts, looks at the result and decides what to do next.
+4. **Limits.** It knows what it may not do and when to stop and ask.
+
+A chatbot that writes an access list has the first half of one. The danger in the phrase "agentic AI" is that products with one or two of these use it as freely as products with all four.
+
+## Where does agentic AI help in network security?
+
+<CompareTable caption="Network security tasks and how well they suit an agent" head={["Task", "Why it suits an agent", "What a person keeps"]} rows={[
+["Checking a request is complete", "Clear rules, high volume", "Exceptions"],
+["Finding which firewalls are on a path", "Needs many lookups", "Checking the map is right"],
+["Drafting a rule", "Known syntax, easy to check", "Approval"],
+["Testing a rule against policy", "Repeatable comparison", "Writing the policy"],
+["Finding unused and shadowed rules", "Tedious for people", "Asking the owner"],
+["Deploying a change", "Same steps each time", "Deciding which changes need sign-off"],
+["Assembling audit evidence", "Collecting, not judging", "Answering the auditor"]
+]} />
+
+Agents suit work that is varied in detail but has a clear definition of done. They suit open questions less well. "Is this access a good idea?" is a business decision.
+
+## What are the risks?
+
+OWASP lists **excessive agency** among its top ten risks for applications built on large language models. It describes three causes, and each has a firewall version:
+
+- **Too much functionality.** The agent only needs to read configurations but has a tool that can write them.
+- **Too many permissions.** It logs in with a full administrator account when it needs access to one policy.
+- **Too much autonomy.** It carries out a high-impact action that nobody confirmed.
+
+Two more apply to network work. Text in a ticket can contain instructions, and an agent that treats ticket text as orders can be steered by whoever wrote it. And a model can be wrong in a convincing way, so its output needs checking by something that is not the same model.
+
+The answer to all five is the same in outline: narrow permissions, checks outside the model, approval for what matters, and a record. The page on [how autonomous firewall changes stay safe](/learn/how-autonomous-changes-stay-safe/) goes through them.
+
+<CTABand />
+
+## Who is building agentic network security?
+
+Both newer companies and established ones. In a 2026 announcement Tufin described four agents, for compliance, posture, application deployment and policy recertification, working under human-defined policy and oversight. AlgoSec describes automation levels that end with low-risk changes made without intervention, and an AI assistant for policy tasks. Firebot AI is built around [agents that take a firewall change](https://www.firebot.co.uk/product/) from request to deployment.
+
+Since every vendor now uses the word, ask what the agent can do on its own, what it must ask about, and what is available today and not on a roadmap.
+
+## How should you start?
+
+<StepList>
+
+1. **Pick one task** that is frequent, dull and easy to check. Request validation is a good first choice.
+2. **Start read-only.** Let the agent recommend for a month and compare its answers with what your engineers did.
+3. **Give it its own account** with the least access that works, so its actions are separate in the logs.
+4. **Write down what it may never do** before you let it do anything.
+5. **Allow changes in a lab,** then in a low-risk zone, with a person approving each one.
+6. **Widen the limits on evidence.** Count how often a person changed its plan, and why.
+
+</StepList>

@@ -1,0 +1,91 @@
+---
+title: "Firewall rule cleanup without outages | Firebot AI"
+h1: "Firewall rule cleanup: how to remove rules safely"
+description: "Firewall rule cleanup in plain steps: find unused, shadowed and redundant rules, confirm with owners, disable, wait, then delete."
+primary_keyword: firewall rule cleanup
+secondary_keywords: [firewall rule optimisation, unused firewall rules, firewall rule base cleanup]
+cluster: rule-hygiene
+funnel_stage: mofu
+answer: "Firewall rule cleanup means finding rules that are unused, shadowed, redundant, expired or too broad, and removing or narrowing them without interrupting traffic people need. The safe order is always the same: back up, identify, confirm with the owner, disable, wait a full business cycle, and only then delete."
+summary: "Which rules to remove first, and how to avoid breaking things."
+sources:
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3, April 2026", url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", date_read: 2026-12-25 }
+  - { title: "Cisco Secure Firewall ASA Firewall CLI Configuration Guide 9.22, Access Control Lists", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa922/configuration/firewall/asa-922-firewall-config/access-acls.html", date_read: 2026-12-25 }
+  - { title: "Cisco Secure Firewall ASA Firewall CLI Configuration Guide 9.22, Access Rules", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa922/configuration/firewall/asa-922-firewall-config/access-rules.html", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, View Policy Rule Usage", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/view-policy-rule-usage", date_read: 2026-12-25 }
+  - { title: "FortiOS 7.6.0 Administration Guide, Seven-day rolling counter for policy hit counters", url: "https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/290923/seven-day-rolling-counter-for-policy-hit-counters", date_read: 2026-12-25 }
+related: [/templates/firewall-rule-cleanup-playbook/, /guides/firewall-rule-review/, /vendors/fortinet/firewall-policy/]
+cta_primary: pilot
+cta_secondary: tpl_cleanup
+faq:
+  - q: "How do I find unused firewall rules?"
+    a: "Compare each rule's hit count and last-hit date over a period that includes month end and quarter end. First check when the counters were last reset. A rule with no hits is a question for its owner, not proof that it can go."
+  - q: "Does removing rules make a firewall faster?"
+    a: "Sometimes, but do not plan around it. Modern firewalls handle large rule bases well. The dependable gains are fewer mistakes, quicker troubleshooting and shorter reviews."
+  - q: "What is a shadowed firewall rule?"
+    a: "A rule that can never match because a rule above it already matches all of its traffic. If the two rules have different actions, the firewall is doing the opposite of what the shadowed rule says."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## Which rules should you look for?
+
+<CompareTable caption="Six kinds of rule that need attention" head={["Kind", "What it means", "How to spot it", "Usual fix"]} rows={[
+["Shadowed", "A rule above matches all of its traffic", "Compare each rule with those above it", "Remove it, or move it up if it was meant to work"],
+["Redundant", "Another rule already does the same thing", "Same action, overlapping traffic", "Keep one, remove the other"],
+["Unused", "No traffic has matched in the period", "Hit count and last-hit date", "Ask the owner, then disable"],
+["Expired", "Its end date or project has passed", "Comments, tickets, rule names", "Disable now, delete later"],
+["Too broad", "It allows more than it needs to", "Any in a field, or large ranges", "Narrow it using the logs"],
+["Orphaned", "Its systems no longer exist", "Compare with the asset list", "Disable, then delete"]
+]} />
+
+Deal with shadowed rules first. They are the only group that may already be causing harm: if the shadowed rule was a deny, traffic someone meant to block is getting through.
+
+<RuleOrder />
+
+## How do you clean up firewall rules safely?
+
+<StepList>
+
+1. **Back up the configuration** and check you know how to restore it.
+2. **Export the rules in order,** with hit counts, last-hit dates and comments.
+3. **Tag each rule** using the table above. Expect some to have two tags.
+4. **Find the owner.** Try the comment, then the ticket, then whoever owns the destination system.
+5. **Tell them what will happen and when.** Describe the rule in their terms and give a date.
+6. **Raise a change and disable the rule.** Do not delete it. Add the ticket number to its comment.
+7. **Watch the logs** for new denies that match the disabled rule.
+8. **Wait a full business cycle.** Month end at least, and longer if a quarterly or yearly job could use it.
+9. **Delete the rule,** then remove any objects only it used.
+
+</StepList>
+
+The [cleanup playbook](/templates/firewall-rule-cleanup-playbook/) has these steps as a form, with a decision log.
+
+## What goes wrong in a cleanup?
+
+**Trusting a zero.** Counters reset, failover moves traffic to the other firewall, and yearly jobs run yearly. A disaster recovery rule may have no hits because nothing has gone wrong.
+
+**Deleting in bulk.** If forty rules go at once and something breaks, you have forty suspects.
+
+**Merging rules to make the list shorter.** Combining three narrow rules into one broad rule tidies the list and widens access. Shorter is not the goal.
+
+**Moving a rule up without checking what it passes.** Moving a rule changes its effect and can shadow others. Treat a move as a change, with a test.
+
+<CTABand />
+
+## How do you narrow a rule that is too broad?
+
+Do not guess the right scope. Turn on logging for the rule, let it run through a normal cycle, and list the sources, destinations and services that used it. Build narrow rules for the traffic you recognise and place them above the broad one. When the broad rule stops getting hits, disable it like any other unused rule.
+
+Palo Alto Networks describes the same approach for moving from port-based to application-based rules: add the new rule above the old one and watch whether anything still reaches the old one.
+
+## How do you stop the rules piling up again?
+
+- Require an owner and an end date on every request
+- Put the ticket number in the rule
+- When a server is retired, make its firewall rules part of the retirement checklist
+- Hold a [rule review](/guides/firewall-rule-review/) on a fixed date

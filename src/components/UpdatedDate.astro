@@ -1,0 +1,5 @@
+---
+import { iso, human } from '../lib/content';
+const { date } = Astro.props;
+---
+<time datetime={iso(date)}>Updated {human(date)}</time>

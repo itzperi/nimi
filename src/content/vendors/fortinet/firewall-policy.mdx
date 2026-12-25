@@ -1,0 +1,144 @@
+---
+title: "FortiGate firewall policy: how-to guide | Firebot AI"
+h1: "FortiGate firewall policy: create, order and clean up"
+description: "How to create a FortiGate firewall policy in the GUI and CLI, set the order, add an expiry date and find unused policies. Checked on FortiOS 7.6."
+primary_keyword: fortigate firewall policy
+secondary_keywords: [fortigate firewall policy cli, fortigate policy order, fortios firewall policy]
+cluster: vendor-how-to
+funnel_stage: tofu
+answer: "A FortiGate firewall policy is a rule that allows or denies traffic between two interfaces, based on source, destination, service and schedule. FortiOS checks policies in sequence and denies traffic that matches none of them. You create policies under Policy & Objects in the GUI, or with config firewall policy in the CLI."
+applies_to: "Fortinet FortiOS 7.6 (GUI and CLI)"
+summary: "Create, order, expire and retire policies on FortiOS 7.6."
+sources:
+  - { title: "FortiOS 7.6.5 Administration Guide, Firewall policy", url: "https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/656084/firewall-policy", date_read: 2026-12-25 }
+  - { title: "FortiOS 7.6.3 CLI Reference, config firewall policy", url: "https://docs.fortinet.com/document/fortigate/7.6.3/cli-reference/333889629/config-firewall-policy", date_read: 2026-12-25 }
+  - { title: "FortiOS 7.6.0 Administration Guide, Seven-day rolling counter for policy hit counters", url: "https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/290923/seven-day-rolling-counter-for-policy-hit-counters", date_read: 2026-12-25 }
+  - { title: "Fortinet Community technical tip, changing policy order from the CLI", url: "https://community.fortinet.com/t5/FortiGate/Technical-Tip-Using-the-CLI-to-change-the-order-of-the-IPV4/ta-p/197353", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-cleanup/, /vendors/cisco/asa-access-lists/, /vendors/palo-alto/security-rules/]
+cta_primary: tpl_cleanup
+cta_secondary: pilot
+needs: ["An engineer to run each step on a FortiOS 7.6 lab device and add our own GUI screenshots", "Decide whether to add a FortiOS 8.0 section, since 8.0 documentation is now published"]
+faq:
+  - q: "Does the policy ID decide the order on a FortiGate?"
+    a: "No. The ID only identifies the policy. The position in the list decides which is checked first, and moving a policy does not change its ID."
+  - q: "Do I need a second FortiGate policy for return traffic?"
+    a: "No. Replies to an allowed session are allowed. You need a second policy only if the other side also starts connections."
+  - q: "Can a FortiGate policy expire automatically?"
+    a: "Yes. FortiOS 7.6 has a policy expiration setting. You can set a date and time for one policy, or a default number of days for new ones."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+<Note>
+
+Names and addresses below are examples. Take a configuration backup first and test in a lab or a change window.
+
+</Note>
+
+## How do you create a firewall policy in the GUI?
+
+<StepList>
+
+1. Go to **Policy & Objects > Firewall Policy** and click **Create New**.
+2. Give it a **name** that includes the ticket number.
+3. Choose the **incoming** and **outgoing interface**. The direction is that of the first packet, so think about who starts the connection.
+4. Choose the **source**, **destination**, **service** and **schedule**.
+5. Set the **action** to accept or deny.
+6. Add the **security profiles** you need. If you turn any on, check the SSL inspection setting as well.
+7. If the access is temporary, set **Policy expiration** to **Specify** and pick a date. This option appears once Workflow Management is enabled under **System > Feature Visibility**.
+8. Click **OK**, then check the policy's position in the list.
+
+</StepList>
+
+## How do you create a firewall policy in the CLI?
+
+`edit 0` creates a policy with the next free ID. The address objects must exist first.
+
+```
+config firewall policy
+    edit 0
+        set name "CHG-10482 reporting to finance db"
+        set srcintf "port2"
+        set dstintf "port3"
+        set srcaddr "rpt-app-01"
+        set dstaddr "settle-db-01"
+        set service "TCP-5432"
+        set schedule "always"
+        set action accept
+        set logtraffic all
+        set comments "Owner: Payments Platform. Review 2027-06"
+    next
+end
+```
+
+Set the action yourself. In the CLI the default action is deny.
+
+To give the policy an end date:
+
+```
+config firewall policy
+    edit <policy-id>
+        set policy-expiry enable
+        set policy-expiry-date 2027-03-31 18:00:00
+    next
+end
+```
+
+## What order does FortiGate check policies in?
+
+FortiOS checks policies in sequence, so a broad policy above a narrow one can hide it. In the GUI, the **By Sequence** view shows the list in the order policies are checked. **Interface Pair View** shows the same order, grouped by incoming and outgoing interface.
+
+To move a policy, use **More > Move by ID** in the By Sequence view, or the CLI:
+
+```
+config firewall policy
+    move 10 before 30
+end
+```
+
+Fortinet notes that a move affects new traffic straight away, while existing sessions carry on under the old match until they end or are cleared. If a test gives the old result, that may be why.
+
+<CTABand />
+
+## How do you find unused FortiGate policies?
+
+Look at the hit count in the policy list. In FortiOS 7.6 the list shows the past seven days, with a bar chart on each policy's page. In the CLI, for policy 2:
+
+```
+diagnose firewall iprope show 100004 2
+```
+
+The output includes the hit count and the first and last time the policy matched. Use the last-hit time for cleanup decisions, because seven days is too short to catch a monthly job.
+
+Then:
+
+<StepList>
+
+1. **Confirm with the owner** named in the comment.
+2. **Disable the policy** and leave it in place.
+
+   ```
+   config firewall policy
+       edit <policy-id>
+           set status disable
+       next
+   end
+   ```
+
+3. **Wait a full business cycle,** then delete it.
+
+</StepList>
+
+## What mistakes are common?
+
+- **Leaving the service as ALL** because the application's ports were not known on the day.
+- **Creating a policy in each direction** when only one side starts connections. The second one opens access nobody asked for.
+- **Relying on the implicit deny for logs.** Fortinet's guide says you need a deny policy of your own when you want to log denied traffic.
+- **Skipping the change summary.** FortiOS can require a summary on each edit, and models with disk logging keep an audit trail for each policy. Set it to **Required** under **System > Settings**.
+
+## How do you do this across many FortiGates?
+
+FortiManager can push shared policy packages to a group of FortiGates, which removes most of the repetition when all your firewalls are Fortinet. If you also run other vendors, the approval, the path and the evidence still have to be joined up elsewhere. The [change request process](/guides/firewall-change-request-process/) explains how.

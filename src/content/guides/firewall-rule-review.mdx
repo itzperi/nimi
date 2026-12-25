@@ -1,0 +1,85 @@
+---
+title: "Firewall rule review: a step-by-step guide | Firebot AI"
+h1: "How to do a firewall rule review"
+description: "How to run a firewall rule review: scope, export, seven questions to ask of each rule, who decides, how often, and what record to keep."
+primary_keyword: firewall rule review
+secondary_keywords: [firewall rule audit, firewall policy audit, firewall ruleset review]
+cluster: audit
+funnel_stage: mofu
+answer: "A firewall rule review is a scheduled check that every rule on a firewall is still needed, still correct and still approved. You export the rules, ask the same questions of each one, get a decision from its owner, raise a change for anything to narrow or remove, and keep a dated record."
+summary: "Seven questions to ask of every rule, and the record to keep."
+sources:
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "Cisco Secure Firewall ASA Firewall CLI Configuration Guide 9.22, Access Rules", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa922/configuration/firewall/asa-922-firewall-config/access-rules.html", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, View Policy Rule Usage", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/monitoring/view-policy-rule-usage", date_read: 2026-12-25 }
+  - { title: "FortiOS 7.6.0 Administration Guide, Seven-day rolling counter for policy hit counters", url: "https://docs.fortinet.com/document/fortigate/7.6.0/administration-guide/290923/seven-day-rolling-counter-for-policy-hit-counters", date_read: 2026-12-25 }
+  - { title: "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3, April 2026", url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-cleanup/, /templates/firewall-audit-checklist/, /compliance/pci-dss-firewall/]
+cta_primary: pilot
+cta_secondary: tpl_audit_checklist
+faq:
+  - q: "What is the difference between a firewall rule review and a firewall audit?"
+    a: "A review asks whether each rule should still exist. An audit is wider: it also checks how changes are approved, who has admin access, what is logged and whether the evidence is there. A rule review is one part of an audit."
+  - q: "How often should firewall rules be reviewed?"
+    a: "At least every six months for firewalls in PCI DSS scope, under requirement 1.2.7. Elsewhere, choose an interval based on how often the rules change. Review the riskiest zone pairs more often than the rest."
+  - q: "Can a firewall rule review be automated?"
+    a: "Parts of it can. Tools can find unused, shadowed and redundant rules and match rules to tickets. Deciding whether the business still needs the access takes someone who knows the business."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What do you need before you start?
+
+Collect these on the same day, so they describe the same firewall:
+
+- The rule base, exported in order, with comments
+- Hit counts and last-hit dates, and when the counters were last reset
+- The list of changes since the last review
+- The approved services list, if you keep one
+- The names of the people who own the systems behind the rules
+
+**Be careful with hit counts.** They are the most used and most misread number in a review. On Palo Alto Networks firewalls the counts persist through reboots but are not synchronised between firewalls in a high availability pair, so check both. FortiOS 7.6 shows the past seven days in the policy list, which says nothing about a monthly job. On Cisco ASA, `clear access-list <name> counters` sets them back to zero, and you will want to know if someone ran it.
+
+## How do you review firewall rules?
+
+<StepList>
+
+1. **Choose a scope you can finish.** One firewall, or one zone pair, starting where untrusted networks meet sensitive ones.
+2. **Remove the noise first.** Mark rules that are shadowed, redundant or already disabled. They need a cleanup ticket, not a discussion.
+3. **Ask the seven questions below** of every rule that is left.
+4. **Get a decision from the owner:** keep, narrow or remove. Give a date by which silence counts as an answer.
+5. **Raise a change for each narrow or remove.** The review decides. The change process does the work.
+6. **Look at what changed since last time.** NIST SP 800-41 asks that each review include a detailed examination of all changes since the last one, particularly who made them and under what circumstances.
+7. **Write the record.** Date, scope, people, decisions and ticket numbers.
+
+</StepList>
+
+## What should you ask about each rule?
+
+1. **Who owns it?** A named person or team, not "network".
+2. **What is it for?** One sentence. If nobody can say, treat it as a candidate for removal.
+3. **Is it used?** Hits over a period long enough to include month end and quarter end.
+4. **Is it as narrow as it could be?** Compare what the rule allows with what the logs show.
+5. **Is it in the right place?** Check what sits above it.
+6. **Is it still allowed by policy?** Rules approved five years ago may break today's standard.
+7. **Is it logged?** If this rule were abused, would you be able to tell?
+
+## What does a good review record look like?
+
+It lets someone who was not there see what was decided and why. For each rule that needed a decision, keep the rule ID, the owner, the decision, the reason and the ticket. For the review as a whole, keep the date, the scope, the reviewers, and how many rules were kept, narrowed and removed.
+
+A signed statement that "all rules were reviewed" with no list is weak evidence, because it cannot be checked. The [evidence guide](/guides/audit-evidence-firewall-changes/) covers what to store.
+
+<CTABand />
+
+## Why do rule reviews stall?
+
+Usually because the review is one enormous meeting. Three changes help:
+
+- **Split by owner.** Send each owner only their rules, in their terms.
+- **Set a default.** Agree in advance what happens when nobody replies.
+- **Review as you go.** If every change records an owner, a reason and an end date, half the questions are answered before the review starts.

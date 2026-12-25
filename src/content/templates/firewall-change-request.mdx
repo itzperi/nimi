@@ -1,0 +1,69 @@
+---
+title: "Firewall change request template (free) | Firebot AI"
+h1: "Firewall change request template"
+description: "A free firewall change request template with every field an approver needs, a worked example, and an editable Word version for your team."
+primary_keyword: firewall change request template
+secondary_keywords: [firewall rule request form, firewall change form]
+cluster: change-management
+funnel_stage: tofu
+answer: "A firewall change request template captures everything needed to approve and implement a firewall change safely: who asked, why, the exact source, destination and ports, the risk, the approver, the test plan and the rollback plan. Read it below, or download it free as an editable Word document."
+summary: "Every field an approver needs, with a worked example."
+asset: firewall-change-request-template.docx
+sources:
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+related: [/guides/firewall-change-request-process/, /guides/firewall-best-practices/, /guides/audit-evidence-firewall-changes/]
+cta_primary: demo
+cta_secondary: pilot
+needs: ["Founder sign-off that Firebot AI fills these fields from the ticket automatically, before that claim is added next to the demo button"]
+faq:
+  - q: "Can I use this template in ServiceNow or Jira?"
+    a: "Yes. Use the field names as form fields and make source, destination, service, duration and justification required. The Word version is for teams that do not have a form yet, or want to agree the fields before building one."
+  - q: "Who should fill in the firewall change request?"
+    a: "The person who needs the access fills in the reason, source, destination and duration. The network or security team adds the risk rating, the implementation plan and the rollback steps."
+  - q: "Should temporary rules use the same form?"
+    a: "Yes, with an end date. The end date is the field most often left blank, and it is the reason temporary rules become permanent."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## The firewall change request template
+
+The middle column says what to write. The right column is a worked example using fictional names, systems and private addresses.
+
+<TemplateTable name="change-request" />
+
+<LeadForm asset="firewall-change-request-template" file="/downloads/firewall-change-request-template.docx" heading="Get the Word version" label="Get the Word file" />
+
+The Word file has a blank form followed by the worked example. It opens in Google Docs too: upload it to Drive and choose "Open with Google Docs".
+
+## Which fields matter most?
+
+Four fields decide whether a request can be approved without a phone call.
+
+**Source and destination.** Names alone are not enough, and neither are addresses alone. "The app server" could be six machines. Ask for the address, the host name and the zone.
+
+**Service and port.** "Any" is a sign that the requester does not know yet. Send it back with a question instead of approving it and planning to narrow it later.
+
+**Business justification.** One sentence on what stops working without the change. This is what a reviewer reads in two years when deciding whether to keep the rule.
+
+**Duration.** Permanent or an end date, never blank.
+
+## How do you use the template?
+
+<StepList>
+
+1. **Agree who fills in what.** The requester owns the first half, your team owns the second.
+2. **Reject incomplete requests at the door.** A short, polite reply that names the missing field is quicker than a guess that turns out wrong.
+3. **Write the test before the rule.** Include one test that should work and one that should fail. The second proves the rule is not too wide.
+4. **Attach the rollback.** A saved configuration and the exact steps to return to it.
+5. **Put the request ID in the rule.** Most firewalls have a comment or name field. This is the cheapest audit preparation there is.
+
+</StepList>
+
+## What does an auditor look for in the form?
+
+For firewalls in PCI DSS scope, requirement 1.2.2 sends firewall changes through the change control process in requirement 6.5.1. That process covers the reason for the change, its security impact, approval by someone authorised, testing, and a plan for when it fails. The template has a field for each. The [evidence guide](/guides/audit-evidence-firewall-changes/) explains how to keep the finished forms.

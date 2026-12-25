@@ -1,0 +1,79 @@
+---
+title: "Automation vs autonomy in network security | Firebot AI"
+h1: "Automation vs autonomy: what is the difference?"
+description: "Automation vs autonomy for firewall changes: automation follows steps you wrote, autonomy chooses the steps. Levels, examples and how to decide."
+primary_keyword: automation vs autonomy
+secondary_keywords: [autonomous vs automated, autonomous network security]
+cluster: agentic-ai
+funnel_stage: mofu
+answer: "The difference in automation vs autonomy is who chooses the steps. Automation runs steps a person wrote in advance and stops when something unexpected happens. An autonomous system is given a goal and limits, then chooses its own steps to reach that goal. Automation is judged by its script, and autonomy by its limits."
+summary: "Who chooses the steps, and how to decide how far to go."
+sources:
+  - { title: "AlgoSec Horizon FireFlow product page", url: "https://www.algosec.com/products/fireflow", date_read: 2026-12-25 }
+  - { title: "OWASP Gen AI Security Project, LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", date_read: 2026-12-25 }
+  - { title: "Firebot AI product page", url: "https://www.firebot.co.uk/product/", date_read: 2026-12-25 }
+  - { title: "Firebot AI on Google Cloud Marketplace", url: "https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/", date_read: 2026-12-25 }
+related: [/learn/how-autonomous-changes-stay-safe/, /learn/agentic-ai-network-security/, /guides/firewall-change-request-process/]
+cta_primary: demo
+cta_secondary: tpl_change_request
+faq:
+  - q: "Is autonomous the same as unsupervised?"
+    a: "No. An autonomous system can still have to ask before it acts. Autonomy describes who works out the steps. Supervision describes who approves them. You can have a lot of the first and keep all of the second."
+  - q: "Is automation safer than autonomy?"
+    a: "Automation is more predictable, which is not the same thing. A script will repeat a mistake across two hundred firewalls without hesitating. Both need checks, a way to undo the change and a record."
+  - q: "Do we need automation before autonomy?"
+    a: "You need what automation depends on: accurate inventory, a clear policy, a working approval route and backups. A team without those will struggle with either."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What does the difference look like in a firewall change?
+
+The same request arrives twice: let the reporting server read the finance database.
+
+**With automation,** an engineer has written a playbook. It takes a source, a destination and a port, adds a rule to a named firewall and saves. It works well for requests that fit. If the path crosses a second firewall that the playbook does not know about, the rule goes in, the traffic still fails, and a person investigates.
+
+**With autonomy,** the system is given the request and the policy. It works out which firewalls are on the path, notices that one already allows the traffic, drafts a rule for the other, checks it against policy and presents a plan. Nobody wrote a playbook for that combination.
+
+## How do automation and autonomy compare?
+
+<CompareTable caption="Automation and autonomy side by side" head={["", "Automation", "Autonomy"]} rows={[
+["You provide", "The steps", "The goal and the limits"],
+["Handles the unexpected by", "Stopping, or doing the wrong thing", "Re-planning, or asking"],
+["Same input, same output?", "Yes", "Not always"],
+["You test it by", "Checking the script", "Checking the limits hold, over many cases"],
+["Main risk", "A mistake repeated at speed", "A plausible decision that is wrong"],
+["Best for", "Frequent, identical tasks", "Varied tasks with a clear definition of done"]
+]} />
+
+## Is it all or nothing?
+
+No. There is a scale, and most teams will use several points on it at once. AlgoSec, for example, publishes six levels for policy changes, from manual control up to a level where low-risk changes are provisioned with no intervention.
+
+A simpler version for one team to use:
+
+1. **Assisted.** The tool suggests, a person does the work.
+2. **Automated.** The tool runs steps a person wrote.
+3. **Supervised autonomy.** The tool plans the whole change, and a person approves it before anything is touched.
+4. **Bounded autonomy.** The tool completes changes that meet set conditions, and asks about the rest.
+
+The jump that matters is from three to four, because that is where a change can reach production without a person seeing it first. The page on [how autonomous changes stay safe](/learn/how-autonomous-changes-stay-safe/) covers the safeguards that step needs.
+
+<CTABand />
+
+## How do you decide how far to go?
+
+Ask three questions about each type of change:
+
+- **How bad is a wrong answer?** Adding a host to an existing group is not the same as opening a path from the internet.
+- **How quickly would you notice?** A blocked application gets reported in minutes. An overly wide rule may never be.
+- **How easily can you undo it?** If rollback is one step and has been tested, you can allow more.
+
+Give more freedom where the answers are mild, fast and easy. Keep a person in the loop everywhere else, and move the line when you have evidence, not when you are busy.
+
+## Where does Firebot AI sit?
+
+Firebot AI describes its product as [an agentic AI platform](https://www.firebot.co.uk/product/) that takes a change from request to deployment. Its [Google Cloud Marketplace announcement](https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/) says low-risk changes are approved automatically and high-risk ones go to a human reviewer, which is level four on the scale above.

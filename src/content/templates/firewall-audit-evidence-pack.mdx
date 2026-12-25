@@ -1,0 +1,53 @@
+---
+title: "Firewall audit evidence pack: free template | Firebot AI"
+h1: "Firewall audit evidence pack"
+description: "A free firewall audit evidence pack: a register of what to keep per change, per review and as standing documents, plus a change log sheet."
+primary_keyword: firewall audit evidence pack
+secondary_keywords: [firewall audit evidence, change evidence register]
+cluster: evidence
+funnel_stage: mofu
+answer: "A firewall audit evidence pack is a register of the records that show how firewall changes and rule reviews were handled. This one lists 13 pieces of evidence, what each should show, where it usually lives and which control it relates to, with a change log sheet for the audit period."
+summary: "A register of 13 records to keep, with the control each relates to."
+asset: firewall-audit-evidence-pack.xlsx
+sources:
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3, April 2026", url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", date_read: 2026-12-25 }
+related: [/guides/audit-evidence-firewall-changes/, /compliance/pci-dss-firewall/, /compliance/nist-800-41/]
+cta_primary: pilot
+cta_secondary: tpl_audit_checklist
+faq:
+  - q: "Is the evidence pack specific to PCI DSS?"
+    a: "No. The records are the ones most firewall audits ask about. The last column shows where a record relates to PCI DSS v4.0.1, NIST SP 800-41 or Cyber Essentials v3.3, so you can filter for the standard you are working to."
+  - q: "How long should we keep firewall change evidence?"
+    a: "Follow your own retention policy and the standard you are audited against. As a working minimum, keep enough to cover the whole period the next audit will look at."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What is in the pack?
+
+The spreadsheet has two tabs. The evidence register lists 13 records in three groups. The change log has one row per firewall change, with columns for the ticket, the approval time and the implementation time, so gaps are easy to see.
+
+<TemplateTable name="evidence-pack" />
+
+<LeadForm asset="firewall-audit-evidence-pack" file="/downloads/firewall-audit-evidence-pack.xlsx" heading="Get the spreadsheet" label="Get the evidence pack" />
+
+## How do you use it?
+
+<StepList>
+
+1. **Copy the workbook for each audit period.** One file per period keeps old evidence from being overwritten.
+2. **Fill in the owner column first.** A record with no owner is the one that will be missing.
+3. **Link, do not paste.** Point to the ticket or file. Copies drift from the original.
+4. **Compare the two times on every change.** Approval should come before implementation. If it does not, write down why now, while someone remembers.
+5. **Check it every quarter.** Fifteen minutes a quarter replaces a fortnight before the audit.
+
+</StepList>
+
+## What do teams usually find missing?
+
+Three gaps come up when you compare the register with real tickets. The approval is in a chat message, not on the ticket. The test result says "tested OK" without saying what was tested. And the rule review happened, but the only trace of it is a calendar entry. All three are easy to fix from today onwards and hard to fix for last year.

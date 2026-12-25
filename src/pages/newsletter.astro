@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Newsletter', url: '/newsletter/' }];
+---
+<Base title="One practical firewall email a month | Firebot AI" description="A short monthly email for people who run firewalls: one practical tip, one vendor change, one compliance note and one new guide." path="/newsletter/" og="home" crumbs={crumbs} cluster="newsletter">
+<div class="wrap"><h1>One practical firewall email a month</h1>
+<p>Each issue has four parts: one tip you can use that week, one vendor change worth knowing about, one compliance note, and a link to one new guide. You confirm your address before the first issue, and every issue has an unsubscribe link.</p>
+<LeadForm kind="newsletter" heading="Sign up" label="Send me the confirmation email" /></div>
+</Base>

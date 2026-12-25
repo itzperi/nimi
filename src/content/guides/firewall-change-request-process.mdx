@@ -1,0 +1,85 @@
+---
+title: "Firewall change request process in 8 steps | Firebot AI"
+h1: "The firewall change request process, step by step"
+description: "The firewall change request process in eight steps: request, check, assess, approve, build, test, record, review. With roles and emergency changes."
+primary_keyword: firewall change request process
+secondary_keywords: [firewall change control, firewall change management process]
+cluster: change-management
+funnel_stage: mofu
+answer: "The firewall change request process has eight steps: request the access, check the request is complete, design the rule, assess the risk, approve it, build it in an agreed window, test it, and record what happened. Each step leaves something behind that the next person, or an auditor, can read."
+summary: "Eight steps, who does each, and how to handle emergencies."
+sources:
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+related: [/templates/firewall-change-request/, /guides/audit-evidence-firewall-changes/, /learn/automation-vs-autonomy/]
+cta_primary: tpl_change_request
+cta_secondary: pilot
+faq:
+  - q: "How long should a firewall change take?"
+    a: "Measure your own before setting a target. Split the time into working and waiting. In a manual process, much of the elapsed time is a request sitting in a queue, and that part can shrink without weakening any control."
+  - q: "Who should approve a firewall change?"
+    a: "Someone authorised who did not write the rule. Low-risk changes can go to a peer in the network team. Changes that open a path into a sensitive zone should also go to security or the data owner."
+  - q: "Do emergency firewall changes need approval?"
+    a: "Yes, but the approval can be faster. Name in advance who can approve by phone, record the time and the name, and complete the ticket and review on the next working day."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What are the steps in a firewall change request?
+
+<StepList>
+
+1. **Request.** The person who needs the access says what they need, why, and for how long. The [change request template](/templates/firewall-change-request/) lists the fields.
+2. **Check it is complete.** Source, destination, service, reason and duration are all there. If not, it goes back the same day.
+3. **Design.** Find which firewalls are on the path. Check whether an existing rule already allows the traffic, which is common. If not, write the narrowest rule that works and decide where it goes in the order.
+4. **Assess the risk.** What does this open, to whom, and what is behind it? Check it against your policy and any compliance scope.
+5. **Approve.** An authorised person who did not write the rule says yes, no, or yes with conditions.
+6. **Build.** In the agreed window, after a backup.
+7. **Test.** The intended traffic works. Something that should be blocked is still blocked. If either fails, roll back.
+8. **Record and close.** What changed, when, by whom, the test result, and the review or expiry date.
+
+</StepList>
+
+## Who does what?
+
+<CompareTable caption="Roles in a firewall change" head={["Role", "Responsible for", "Should not also"]} rows={[
+["Requester", "The need, the reason and the duration", "Approve the change"],
+["Designer", "The path, the rule and its position", "Approve the change"],
+["Approver", "Accepting the risk on record", "Build the change"],
+["Implementer", "Backup, build, test, rollback", "Approve the change"],
+["Reviewer", "Checking later that the rule is still needed", "Skip rules they asked for"]
+]} />
+
+In a small team one person will hold several roles. Keep the approver separate from the implementer and accept overlap elsewhere.
+
+## How do you sort changes by risk?
+
+Not every change needs the same scrutiny. If a rule between two test servers waits for the same meeting as a rule into the payment network, both get less attention than they should.
+
+<CompareTable caption="An example of risk levels. Set your own thresholds." head={["Level", "Example", "Approval"]} rows={[
+["Standard", "Adding a host to a group that already has approved access", "Pre-approved pattern, recorded"],
+["Low", "One internal host to another in the same trust level, one service", "Peer in the network team"],
+["Medium", "New path into a more sensitive zone, narrow scope", "Security lead"],
+["High", "Anything from the internet, any broad rule, any compliance scope", "Security lead and system owner"]
+]} />
+
+Write the levels down before you need them. A level argued about during a request will always come out lower.
+
+## How should emergency changes work?
+
+Decide the rules on a quiet day. Name the people who can approve by phone. Take a backup even when it feels slow. Put an expiry of a day or two on the rule, so that it disappears unless someone makes a proper request. Review every emergency change the next working day. If more than a handful each month are emergencies, the normal route is too slow and people are going round it.
+
+<CTABand />
+
+## What do standards expect from the process?
+
+PCI DSS v4.0.1 requirement 1.2.2 sends changes to network connections and firewall configurations through the change control process in requirement 6.5.1. That covers the reason, the security impact, approval, testing and what to do if the change fails.
+
+NIST SP 800-41 is more general: "Changes to firewall rulesets or policies impact security and should be managed as part of a formal configuration management process." It also asks for a log of all policy decisions and ruleset changes.
+
+## Where do requests get stuck?
+
+Look at the gaps between steps, not the steps. The most common are incomplete requests bouncing back and forth, approvals waiting for a weekly meeting, and designers working out the path by hand. The first is fixed with a better form, the second with risk levels, and the third with [tools that map the path](/learn/what-is-nspm/).

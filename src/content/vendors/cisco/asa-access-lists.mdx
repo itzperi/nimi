@@ -1,0 +1,139 @@
+---
+title: "Cisco ASA access list guide with examples | Firebot AI"
+h1: "Cisco ASA access list: create, order, check and clean up"
+description: "How to create a Cisco ASA access list, put rules in the right order, bind it, read hit counts and retire old entries. Checked against ASA 9.22."
+primary_keyword: cisco asa access list
+secondary_keywords: [cisco asa acl, asa access-group, asa extended access list]
+cluster: vendor-how-to
+funnel_stage: tofu
+answer: "A Cisco ASA access list is an ordered set of permit and deny entries that decides which traffic may pass through the firewall. You write entries with the access-list command and bind the list to an interface with access-group. The ASA stops at the first match and drops anything that matches nothing."
+applies_to: "Cisco Secure Firewall ASA 9.22 (command line)"
+summary: "Create, order, bind, check hits and retire entries on ASA 9.22."
+sources:
+  - { title: "Cisco Secure Firewall ASA Firewall CLI Configuration Guide 9.22, Access Control Lists", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa922/configuration/firewall/asa-922-firewall-config/access-acls.html", date_read: 2026-12-25 }
+  - { title: "Cisco Secure Firewall ASA Firewall CLI Configuration Guide 9.22, Access Rules", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa922/configuration/firewall/asa-922-firewall-config/access-rules.html", date_read: 2026-12-25 }
+  - { title: "Cisco Secure Firewall ASA Series Command Reference, packet-tracer", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/I-R/asa-command-ref-I-R/pa-pn-commands.html", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-cleanup/, /vendors/fortinet/firewall-policy/, /vendors/palo-alto/security-rules/]
+cta_primary: tpl_cleanup
+cta_secondary: pilot
+needs: ["An engineer to run each command on an ASA 9.22 lab device and add the ASDM steps with our own screenshots", "Check whether a later ASA release should be the stated version"]
+faq:
+  - q: "What is the difference between a standard and an extended access list on ASA?"
+    a: "An extended access list matches source, destination, protocol and port, and is the type used to control traffic through the firewall. A standard access list matches addresses only and is used for features such as route maps and VPN filters."
+  - q: "Does a Cisco ASA access list use the real or the translated address?"
+    a: "Access rules use the real, untranslated address, even when the outside world sees a translated one. This has been the case since ASA 8.3(1)."
+  - q: "How do I see hits on an ASA access list?"
+    a: "Run show access-list followed by the list name. Each entry shows its line number and a hit count. To start counting again from zero, use clear access-list with the name and the word counters."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+<Note>
+
+The names and addresses below are examples. Save the running configuration first, and test in a lab or a change window. By default, edits to an access list on an ASA take effect as soon as you enter them.
+
+</Note>
+
+## How do you create an access list on a Cisco ASA?
+
+This example lets outside users reach one web server on HTTPS.
+
+<StepList>
+
+1. **Add a remark** so the next person knows why the entry exists. Put it before the entry it describes. Each remark can be up to 100 characters.
+
+   ```
+   access-list OUTSIDE_IN remark CHG-10482 public web server, owner: web team
+   ```
+
+2. **Add the entry.** Use the server's real address, not its translated one.
+
+   ```
+   access-list OUTSIDE_IN extended permit tcp any host 10.1.1.5 eq https
+   ```
+
+3. **Bind the list to an interface** and a direction. You need this once per list.
+
+   ```
+   access-group OUTSIDE_IN in interface outside
+   ```
+
+4. **Save the configuration** once you have tested it.
+
+   ```
+   write memory
+   ```
+
+</StepList>
+
+Cisco's guide allows one `access-group` per access list type, per interface, per direction. If the interface already has a list, add your entry to that list instead of binding a new one, which would replace it.
+
+## How does the ASA decide which entry applies?
+
+It tests each packet against the entries in order and stops at the first match. New entries go to the end unless you say otherwise, so a deny added late can sit below a permit that already covers it. Use a line number to put it where it belongs:
+
+```
+show access-list OUTSIDE_IN
+access-list OUTSIDE_IN line 1 extended deny ip host 203.0.113.50 any
+```
+
+At the end of every list used for traffic through the firewall is an implicit deny. It does not appear in the configuration. With default logging, traffic it drops is not logged either, which confuses a lot of troubleshooting. If you want those drops in the log, add an explicit deny as the last entry:
+
+```
+access-list OUTSIDE_IN extended deny ip any any log
+```
+
+One exception: lists applied to management traffic, which is addressed to the ASA itself, do not end in an implicit deny.
+
+<CTABand />
+
+## How do you check whether an access list works?
+
+`packet-tracer` simulates a packet and shows each decision. Give it the interface, protocol, source address and port, and destination address and port:
+
+```
+packet-tracer input outside tcp 198.51.100.10 50000 203.0.113.5 443 detailed
+```
+
+For traffic from outside to a translated server, use the address the outside user would connect to. The output lists numbered phases. Look for the ACCESS-LIST phase and the final result.
+
+Then run it again for something that should be blocked, such as port 22.
+
+## How do you find and retire unused entries?
+
+<StepList>
+
+1. **Read the counters.** Entries with `hitcnt=0` have not matched since the counters were last cleared or the firewall restarted.
+
+   ```
+   show access-list OUTSIDE_IN
+   ```
+
+2. **Confirm with the owner.** The remark should tell you who that is.
+3. **Turn the entry off without deleting it.** Re-enter the whole entry with `inactive` at the end.
+
+   ```
+   access-list OUTSIDE_IN extended permit tcp any host 10.1.1.9 eq ftp inactive
+   ```
+
+4. **Delete it after the waiting period** by putting `no` in front of the full entry.
+
+   ```
+   no access-list OUTSIDE_IN extended permit tcp any host 10.1.1.9 eq ftp inactive
+   ```
+
+</StepList>
+
+## What mistakes are common?
+
+- **Using the translated address.** Since 8.3(1), access rules need the real one.
+- **Typing `no access-list OUTSIDE_IN` and pressing Enter early.** Always give the full entry, so that only that entry is removed.
+- **Editing a live list one line at a time.** For several related edits, use a configuration session (`configure session <name>`), which holds your edits until you commit them together.
+- **Forgetting global rules.** Entries on the interface are processed before global access rules, so a global deny will not stop something an interface entry allows.
+
+## How do you do this across many firewalls?
+
+By hand, the same change on ten ASAs is ten chances to miss one. At minimum, keep a list of which firewalls share which rules, use object groups with identical names, and compare the exports after each change. The [change request process](/guides/firewall-change-request-process/) covers the approval side, and [NSPM tools](/learn/what-is-nspm/) cover the rest.

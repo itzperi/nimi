@@ -1,0 +1,117 @@
+---
+title: "Is agentic AI safe for firewall changes? | Firebot AI"
+h1: "Is agentic AI safe for firewall changes? How autonomous changes stay safe"
+description: "Is agentic AI safe for firewall changes? Five safeguards, two approval modes, what an agent must never do, and what your auditor should see."
+primary_keyword: is agentic ai safe for firewall changes
+secondary_keywords: [human in the loop, autonomous firewall changes, ai firewall change approval]
+cluster: agentic-ai
+funnel_stage: bofu
+answer: "Agentic AI is safe for firewall changes only when it works inside strict guardrails. Every change should be checked against policy, simulated before deployment, approved by a human or a risk-based rule, deployed with a rollback plan, and recorded in an audit trail that an auditor can read without help."
+summary: "Five safeguards, two approval modes and the auditor's view."
+sources:
+  - { title: "OWASP Gen AI Security Project, LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "Firebot AI product page", url: "https://www.firebot.co.uk/product/", date_read: 2026-12-25 }
+  - { title: "Firebot AI FAQ", url: "https://www.firebot.co.uk/faq/", date_read: 2026-12-25 }
+  - { title: "Firebot AI on Google Cloud Marketplace", url: "https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/", date_read: 2026-12-25 }
+related: [/learn/automation-vs-autonomy/, /guides/audit-evidence-firewall-changes/, /learn/agentic-ai-network-security/]
+cta_primary: demo
+cta_secondary: tpl_audit_evidence
+needs: ["Founder sign-off on each statement in the section on Firebot AI"]
+faq:
+  - q: "Can AI make firewall changes without a human?"
+    a: "Technically, yes. Whether it should depends on the change. A sensible arrangement lets an agent complete narrow, low-risk changes that match conditions a person has approved in advance, and sends everything else to a named reviewer."
+  - q: "What does human in the loop mean for firewall changes?"
+    a: "It means the agent prepares the change and a person approves it before anything reaches the firewall. The approval should be for that exact change, and any edit afterwards should need approval again."
+  - q: "How do I prove to an auditor that an AI made a change safely?"
+    a: "Show the same records you would for a person: the request, the risk, the approval, the exact change, the test and the rollback plan. Add which rule or person approved it, and the policy checks that ran."
+  - q: "What happens if the AI makes a mistake?"
+    a: "The same as when a person does, if the safeguards are there. Checks outside the model catch most errors before deployment, a test catches others straight after, and a saved configuration lets you go back."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What are the five safeguards?
+
+<StepList>
+
+1. **Policy check.** Before anything else, the proposed rule is compared with your written policy and any compliance scope. The check should be ordinary, predictable code and not the same AI model marking its own work. A rule that breaks policy stops here.
+2. **Simulation.** The change is tested against a copy of the rule base. What new paths does it open? Does it shadow anything? Is there already a rule that allows this?
+3. **Approval.** A person, or a rule a person wrote, says yes to this exact change. OWASP advises requiring human approval for high-impact actions, and an approval tied to one specific change is much harder to misuse than a general permission.
+4. **Rollback.** The current configuration is saved first. If the test after deployment fails, the change is reversed without waiting for someone to work out how.
+5. **Audit trail.** Every step is recorded as it happens, in a place the agent cannot edit.
+
+</StepList>
+
+The order matters. A simulation run after approval means someone approved a change without knowing its effect.
+
+## Which approval mode should you use?
+
+There are two, and you can use both.
+
+<CompareTable caption="Two ways to approve a change made by an agent" head={["", "Human in the loop", "Risk-based auto-approval"]} rows={[
+["Who approves", "A named person, each time", "A rule that a named person wrote and signed off"],
+["Suits", "New paths, sensitive zones, broad rules", "Narrow, repeated changes in known patterns"],
+["Main weakness", "People click approve when there are too many", "The rule may be broader than its author thought"],
+["Protect it by", "Sending fewer, better explained requests", "Reviewing a sample every month"],
+["What the auditor sees", "Name, role and time", "The rule, its owner and why this change matched"]
+]} />
+
+Start with a person approving everything. After a few months you will have a list of changes that were approved every time without edits. Those patterns, and only those, are candidates for automatic approval.
+
+## What must the agent never do?
+
+Write this list before the first change, and enforce it outside the model:
+
+- Change its own permissions, limits or approval rules
+- Edit or delete its own logs
+- Act on instructions found inside a ticket, comment or file name
+- Create a rule with "any" in the source, destination and service together
+- Touch management access to the firewall
+- Continue after a failed test
+- Deploy a change that differs from the one approved
+
+"Enforce outside the model" means that the account the agent uses cannot do these things, not that the agent has been told to avoid them.
+
+<CTABand />
+
+## What does an auditor see?
+
+The same questions apply whether an engineer or an agent made the change. NIST SP 800-41 asks for a formal process and a log of ruleset changes. PCI DSS requirement 6.5.1 covers reason, impact, approval, testing and a plan for failure. Neither makes an exception for software.
+
+A record for one change should show:
+
+1. The original request and who made it
+2. The rule the agent proposed, and any versions it rejected
+3. Each policy check, with its result
+4. What the simulation found
+5. Who or what approved it, and when
+6. The exact configuration before and after
+7. The test result
+8. The saved configuration to go back to
+
+Ask to see this for one real change. If someone has to explain it to you, an auditor will need the same explanation.
+
+## How does Firebot AI approach this?
+
+These are statements Firebot AI has published about its product, with the source for each:
+
+- It [models a proposed policy](https://www.firebot.co.uk/product/) against the existing rule set before production, to show conflicts, redundancies and least-privilege violations.
+- It [captures a configuration snapshot](https://www.firebot.co.uk/faq/) before every change so that the change can be rolled back.
+- It [logs every request, approval decision and deployment](https://www.firebot.co.uk/faq/) with timestamps and user attribution.
+- It puts [every change through an approval step](https://www.firebot.co.uk/faq/). Low-risk changes [can be approved automatically](https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/), and high-risk ones are flagged for a person to review.
+
+## What should you ask any vendor?
+
+- Which checks run outside the AI model?
+- Can we require a person for every change, and can your staff override that?
+- What account does the agent use on our firewalls, and what can it not do?
+- What happens if it loses its connection halfway through?
+- Is our configuration data used to train models?
+- Show us a change the system refused to make.
+
+The last one tells you the most. A product with working limits will have examples.

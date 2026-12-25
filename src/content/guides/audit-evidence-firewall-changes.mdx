@@ -1,0 +1,85 @@
+---
+title: "Firewall change audit trail: what to keep | Firebot AI"
+h1: "The firewall change audit trail auditors need"
+description: "What belongs in a firewall change audit trail: the seven records per change, how auditors sample them, and how to fix gaps in old changes."
+primary_keyword: firewall change audit trail
+secondary_keywords: [firewall audit evidence, evidence auditors need for firewall changes]
+cluster: evidence
+funnel_stage: mofu
+answer: "A firewall change audit trail is the set of records that shows who asked for a change, why, who approved it, what was changed, when, how it was tested and how it could be undone. A good trail lets someone outside the team follow one rule from the firewall back to its reason."
+summary: "Seven records per change, and how auditors sample them."
+sources:
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "Firebot AI FAQ", url: "https://www.firebot.co.uk/faq/", date_read: 2026-12-25 }
+  - { title: "Firebot AI product page", url: "https://www.firebot.co.uk/product/", date_read: 2026-12-25 }
+related: [/templates/firewall-audit-evidence-pack/, /compliance/pci-dss-firewall/, /learn/how-autonomous-changes-stay-safe/]
+cta_primary: tpl_audit_evidence
+cta_secondary: pilot
+faq:
+  - q: "Is the firewall's own change log enough for an audit?"
+    a: "Not usually. It shows who changed what and when, but not why, who approved it or how it was tested. You need the ticket as well, and something that links the two, such as the ticket number in the rule comment."
+  - q: "Do screenshots count as evidence?"
+    a: "They can, but an export with a date and a source is stronger because it can be searched and compared. If you use a screenshot, include the clock and the device name."
+  - q: "What if the approval was given in a chat message?"
+    a: "Copy it to the ticket with the name, date and a link to the original, and say that you did. Then make the ticket the only place where approval counts from now on."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What should the audit trail contain?
+
+Seven records for each change:
+
+<CompareTable caption="The seven records behind one firewall change" head={["Record", "Question it answers", "Weak version", "Strong version"]} rows={[
+["Request", "Who asked, and why?", "Need access to server", "Named person, system, purpose and end date"],
+["Impact", "What does this do to security?", "Low risk", "One sentence on what is opened and what sits behind it"],
+["Approval", "Who accepted the risk?", "Approved", "Name, role and time, before the change"],
+["Change", "What exactly was altered?", "Rule added", "The lines before and after"],
+["Test", "Did it work, and is it narrow?", "Tested OK", "What was tried, from where, and the result"],
+["Rollback", "Could it be undone?", "Yes", "Backup reference and steps"],
+["Review", "Is it still needed?", "Nothing", "Date of last review and decision"]
+]} />
+
+## How does an auditor use it?
+
+Auditors rarely read everything. They sample, and they often work backwards:
+
+<StepList>
+
+1. **Pick rules from the firewall,** often broad ones, or ones that touch a sensitive network.
+2. **Ask for the ticket behind each rule.** This is where a missing ticket number hurts.
+3. **Compare the times.** Approval should come before implementation.
+4. **Compare the rule with the request.** Does the rule allow only what was asked for?
+5. **Pick changes from the device log** and check each has a ticket. This finds changes made outside the process.
+
+</StepList>
+
+You can run the same test yourself in an hour. Take ten rules and ten log entries and follow each one. The ones you cannot finish are your findings.
+
+## Where should the evidence live?
+
+In the system where the work happens, with one index that points to it. The ticket holds the request, approval and test. The configuration backup holds the before and after. The index is a list with one row per change and a link to each. The [audit evidence pack](/templates/firewall-audit-evidence-pack/) has that list ready to use.
+
+Keep the logs somewhere the firewall administrators cannot edit. A record that the person being checked can change proves less.
+
+<CTABand />
+
+## What if older changes have no evidence?
+
+Do not recreate it. A ticket written in January for a change made in June is worse than an honest gap. Instead:
+
+1. List the rules with no ticket
+2. Ask an owner for each whether it is needed today
+3. Approve the ones that stay, dated now, as a review decision
+4. Remove the rest through the normal process
+5. Keep a note that explains what was done and when
+
+This turns an unexplained rule into one with a current reason, which is what the review was meant to achieve.
+
+## How does automation help with evidence?
+
+When one system takes the request, records the approval and makes the change, the trail is a by-product and nobody has to assemble it. That is the case for any automation tool, not only ours. Firebot AI states that it [logs every change request, approval decision and deployment](https://www.firebot.co.uk/faq/) with timestamps and user attribution. Whatever tool you look at, ask to see the exported record of one real change and read it as an auditor would.

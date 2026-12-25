@@ -1,0 +1,14 @@
+---
+/* size: small (under the answer), mid (inline), band (end of page). Inside MDX it finds its own page. */
+import { pageByUrl, resolveCta, slugOf } from '../lib/content';
+const { size = 'mid' } = Astro.props;
+let { primary, secondary, cluster } = Astro.props;
+const found = await pageByUrl(Astro.url.pathname);
+if (found) { primary ??= found.entry.data.cta_primary; secondary ??= found.entry.data.cta_secondary; cluster ??= found.entry.data.cluster; }
+const slug = slugOf(Astro.url.pathname);
+const self = async (k?: string) => { if (!k) return null; const r = await resolveCta(k, cluster ?? 'hub', slug); return r && r.href !== Astro.url.pathname ? r : null; };
+const a = await self(primary), b = await self(secondary), one = a ?? b;
+---
+{size === 'small' && one && <p class="cta-small"><a href={one.href} data-cta={one.key} data-event={one.event}>{one.text}</a></p>}
+{size === 'mid' && one && <aside class="cta-mid" aria-label="Next step"><p>{one.pitch}</p><a class="btn" href={one.href} data-cta={one.key} data-event={one.event}>{one.text}</a></aside>}
+{size === 'band' && one && <section class="cta-band"><div class="wrap"><h2>{one.text}</h2><p>{one.pitch}</p><div class="row"><a class="btn" href={one.href} data-cta={one.key} data-event={one.event}>{one.text}</a>{a && b && <a class="btn quiet" href={b.href} data-cta={b.key} data-event={b.event}>{b.text}</a>}</div></div></section>}

@@ -1,0 +1,116 @@
+---
+title: "Firewall best practices: 12 rules that last | Firebot AI"
+h1: "Firewall best practices"
+description: "Twelve firewall best practices for rules, changes, access and logging, each with a way to check it, plus what NIST and Cyber Essentials ask for."
+primary_keyword: firewall best practices
+secondary_keywords: [firewall rules best practices, firewall configuration best practices, firewall policy best practices]
+cluster: best-practice
+funnel_stage: tofu
+answer: "Firewall best practices come down to four habits: block everything that is not needed, make every allow rule narrow and owned, change rules only through a recorded process, and review them on a schedule. The twelve practices below turn those habits into specific checks you can run on any vendor's firewall."
+summary: "Twelve practices, each with a way to check you are doing it."
+sources:
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3, April 2026", url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", date_read: 2026-12-25 }
+  - { title: "Cisco Secure Firewall ASA Firewall CLI Configuration Guide 9.22, Access Control Lists", url: "https://www.cisco.com/c/en/us/td/docs/security/asa/asa922/configuration/firewall/asa-922-firewall-config/access-acls.html", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, Security Policy", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/security-policy", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, Create a Security Policy Rule", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/security-policy/create-a-security-policy-rule", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-review/, /guides/firewall-change-request-process/, /vendors/palo-alto/security-rules/]
+cta_primary: tpl_audit_checklist
+cta_secondary: newsletter
+faq:
+  - q: "What is the most important firewall best practice?"
+    a: "Deny by default. If traffic nobody approved is blocked, a missing rule causes a support ticket. If it is allowed, a missing rule causes an exposure nobody notices."
+  - q: "Should a firewall rule ever use any?"
+    a: "Sometimes. A public web server has to accept any source on its web port, and a final deny rule uses any on purpose. Outside those cases, treat any as a question that has not been answered yet."
+  - q: "How many firewall rules is too many?"
+    a: "There is no useful number. A thousand owned, used and documented rules are easier to run than a hundred that nobody can explain. Count the rules without an owner instead."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What are the best practices for firewall rules?
+
+### 1. Deny by default
+
+NIST SP 800-41 recommends blocking all inbound and outbound traffic that the firewall policy does not expressly permit. Most firewalls do this for traffic between networks once you add rules, but check the exceptions. Palo Alto Networks firewalls, for example, allow traffic within the same zone unless you override that default.
+
+**Check it:** find the last rule in the list and confirm what happens to traffic that matches nothing.
+
+### 2. Put specific rules above general ones
+
+Cisco ASA and PAN-OS both stop at the first rule that matches, and most firewalls work the same way. A narrow deny placed below a broad allow never runs.
+
+<RuleOrder />
+
+**Check it:** for each deny rule, look for a broader allow above it.
+
+### 3. Name the source, the destination and the service
+
+A rule should read like a sentence: this system may reach that system, on this service. If you cannot fill in one of the three, the request is not ready.
+
+**Check it:** filter the rule base for "any" and list the rules without a written reason.
+
+### 4. Match applications where the firewall supports it
+
+A port number says where traffic is going, not what it is. Palo Alto Networks recommends application-based rules with the service set to `application-default`, so an application is only allowed on its standard ports.
+
+**Check it:** count the allow rules that specify only a port.
+
+### 5. Give every rule an owner, a reason and a ticket
+
+NIST advises commenting each rule wherever practical. A ticket number in the comment is enough, provided the ticket has the reason and the owner.
+
+**Check it:** pick ten rules at random and try to find out who asked for them.
+
+### 6. Put an end date on temporary access
+
+Some firewalls can expire a rule for you. FortiOS has a policy expiration setting, and Cisco ASA supports time ranges on access list entries. If yours cannot, put the date in the rule name and search for it monthly.
+
+**Check it:** search rule comments for "temp", "test" and past dates.
+
+## What are the best practices for changing a firewall?
+
+### 7. Use one route for every change
+
+NIST says firewall rulesets should be managed through a formal change management control process. That means a request, an approval, a test and a record, including for changes made at two in the morning. The [change request process guide](/guides/firewall-change-request-process/) sets out the steps.
+
+**Check it:** compare the firewall's own change log with your tickets for one week.
+
+### 8. Have a second person approve
+
+The person who approves should not be the person who builds. In a team of two that can be a quick look by a colleague, as long as it is recorded.
+
+**Check it:** look for changes where the approver and the implementer are the same.
+
+### 9. Test that it works and that it is not too wide
+
+Run one test that should succeed and one that should fail. Most teams only do the first.
+
+**Check it:** read the test notes on your last five changes.
+
+### 10. Back up before you change, and practise restoring
+
+A rollback plan that has never been tried is a hope.
+
+**Check it:** ask when someone last restored a configuration, on any device.
+
+## What are the best practices for running a firewall?
+
+### 11. Protect the admin interface
+
+Cyber Essentials v3.3 expects the interface used to manage a firewall to be unreachable from the internet unless there is a clear and documented business need, and then protected. Use named accounts and multi-factor authentication.
+
+**Check it:** try to reach the admin address from a phone that is off your network.
+
+### 12. Review on a schedule, and log what you decide
+
+Rules pile up because adding one is a task and removing one is nobody's task. A dated [rule review](/guides/firewall-rule-review/) gives removal an owner.
+
+**Check it:** find the date of the last review and the list of rules it removed. If there is no list, it was a meeting.
+
+## Where should you start?
+
+Start with practices 1, 7 and 11. They limit the damage while you work on the rest. Then clean up what is already there, using the [rule cleanup guide](/guides/firewall-rule-cleanup/).

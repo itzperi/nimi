@@ -1,0 +1,60 @@
+---
+import '../styles/site.css';
+import font from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import facts from '../data/firebot-facts.json';
+import sections from '../data/sections.json';
+import { PREVIEW, SITE, SECTIONS, isPublished, wwwLink, resolveCta } from '../lib/content';
+interface Props { title: string; description: string; path: string; schema?: string; og?: string; cluster?: string; stage?: string; slug?: string; crumbs?: { name: string; url: string }[]; sticky?: string; prompt?: string; noindex?: boolean; type?: string }
+const { title, description, path, schema, og = 'home', cluster = 'hub', stage = 'tofu', slug = 'site', crumbs = [], sticky, prompt, noindex = false, type = 'website' } = Astro.props;
+const nav = [];
+for (const s of SECTIONS) if (await isPublished(`/${s}/`)) nav.push({ url: `/${s}/`, name: sections[s].name });
+const stick = sticky ? await resolveCta(sticky, cluster, slug) : null;
+const ask = prompt ? await resolveCta(prompt, cluster, slug) : null;
+const ga = import.meta.env.PUBLIC_GA4_ID || '';
+---
+<!doctype html>
+<html lang="en-GB" data-ga={ga}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{(PREVIEW || noindex) ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+<link rel="canonical" href={SITE + path} />
+<link rel="icon" type="image/png" href="/images/firebot-ai-icon.png" />
+<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+<meta property="og:site_name" content="Firebot AI guides" />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={SITE + path} />
+<meta property="og:image" content={`${SITE}/og/${og}.png`} />
+<meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+{schema && <script is:inline type="application/ld+json" set:html={schema} />}
+</head>
+<body data-cluster={cluster} data-stage={stage}>
+<a class="skip" href="#main">Skip to content</a>
+{PREVIEW && <div class="preview-bar"><div class="wrap">Review copy. Not for publication: authors, reviewers and marked facts are still to be confirmed.</div></div>}
+<header class="site"><div class="wrap">
+  <a href={wwwLink(facts.www + '/', cluster, slug)} aria-label="Firebot AI main site"><img src="/images/firebot-ai-logo.png" width="300" height="96" alt="Firebot AI" /></a>
+  <nav class="main" aria-label="Guides"><ul>{nav.map((n) => <li><a href={n.url} aria-current={path.startsWith(n.url) ? 'true' : undefined}>{n.name}</a></li>)}</ul></nav>
+  <a class="btn" href={wwwLink('demo', cluster, slug)} data-cta="demo" data-event="demo_click">Book a demo</a>
+</div></header>
+{crumbs.length > 0 && <nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.url}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>}
+<main id="main"><slot /></main>
+<footer class="site"><div class="wrap">
+  <ul><li><a href="/newsletter/">Monthly newsletter</a></li>
+  <li><a href={wwwLink('trust', cluster, slug)}>How Firebot AI works</a></li><li><a href={wwwLink('about', cluster, slug)}>About</a></li><li><a href={wwwLink('privacy', cluster, slug)}>Privacy policy</a></li>
+  <li><button type="button" data-consent="open">Cookie choices</button></li></ul>
+  <p>{facts.brand}, by {facts.legal_name}, {facts.city}. {facts.one_line}</p>
+  <p>{facts.legal_name} is registered in England and Wales, company number {facts.company_number}. Registered office: {facts.registered_office}.</p>
+  <p>These pages explain firewall practice and standards. They are not legal or audit advice.</p>
+</div></footer>
+<section class="consent" hidden aria-label="Cookie choices"><p>We would like to use Google Analytics to see which guides are useful. It stays off unless you accept. <a href={wwwLink('privacy', cluster, slug)}>Privacy policy</a></p>
+<div class="row"><button class="btn quiet" type="button" data-consent="yes">Accept analytics</button><button class="btn quiet" type="button" data-consent="no">Reject analytics</button></div></section>
+{stick && <div class="sticky"><a class="btn" href={stick.href} data-cta={stick.key} data-event={stick.event}>{stick.text}</a><button class="x" type="button" aria-label="Close this bar">×</button></div>}
+{ask && <aside class="prompt" hidden aria-label="Related template"><p>{ask.pitch}</p><a class="btn" href={ask.href} data-cta={ask.key}>{ask.text}</a><button class="x" type="button" aria-label="Close this suggestion">×</button></aside>}
+<script>import '../scripts/site.ts';</script>
+</body>
+</html>

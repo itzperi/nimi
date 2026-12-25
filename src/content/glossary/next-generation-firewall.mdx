@@ -1,0 +1,73 @@
+---
+title: "What is a next-generation firewall (NGFW)? | Firebot AI"
+h1: "What is a next-generation firewall?"
+description: "A next-generation firewall (NGFW) filters by application, user and content as well as address and port. How it works, an example and common mistakes."
+primary_keyword: next-generation firewall
+secondary_keywords: [ngfw, next gen firewall, ngfw vs traditional firewall]
+cluster: glossary
+funnel_stage: tofu
+answer: "A next-generation firewall (NGFW) is a firewall that decides what to allow by looking at the application, the user and the content of traffic, as well as its addresses and ports. It usually combines stateful inspection with application control, intrusion prevention and threat scanning in one device or cloud service."
+summary: "How an NGFW differs from a traditional firewall, with an example."
+sources:
+  - { title: "Palo Alto Networks, Network Security: Security Policy Rules", url: "https://docs.paloaltonetworks.com/network-security/security-policy/administration/security-rules", date_read: 2026-12-25 }
+  - { title: "PAN-OS 11.1 Administrator's Guide, Create a Security Policy Rule", url: "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-admin/policy/security-policy/create-a-security-policy-rule", date_read: 2026-12-25 }
+  - { title: "FortiOS 7.6.5 Administration Guide, Firewall policy", url: "https://docs.fortinet.com/document/fortigate/7.6.5/administration-guide/656084/firewall-policy", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+related: [/guides/firewall-best-practices/, /vendors/palo-alto/security-rules/, /vendors/fortinet/firewall-policy/]
+cta_primary: tpl_audit_checklist
+cta_secondary: newsletter
+faq:
+  - q: "What is the difference between a firewall and a next-generation firewall?"
+    a: "A traditional stateful firewall decides using addresses, ports and the state of the connection. A next-generation firewall can also identify the application and the user, and inspect the content for threats."
+  - q: "Do I still need a next-generation firewall in the cloud?"
+    a: "You need the controls, though not always the same box. Cloud security groups filter by address and port. If you need application control or threat inspection in the cloud, look at a cloud firewall service or a virtual NGFW."
+  - q: "Can a next-generation firewall see inside encrypted traffic?"
+    a: "Only if you turn on decryption for that traffic. Without it, the firewall can use information such as the server name and certificate, but it cannot scan the content."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## How does a next-generation firewall work?
+
+It checks each session in layers:
+
+1. **Address, port and state.** The same checks as a traditional firewall.
+2. **Application.** It works out what the traffic is from its behaviour, not only from its port. Web browsing and file sharing can both use port 443 and still be told apart.
+3. **User.** It links an address to a person or group through a directory, so a rule can name the finance team instead of a range of addresses.
+4. **Content.** For allowed traffic, it can scan for attacks, malware or data that should not leave.
+
+## How is it different from a traditional firewall?
+
+<CompareTable caption="Traditional stateful firewall and next-generation firewall" head={["", "Traditional", "Next-generation"]} rows={[
+["Decides by", "Address, port, connection state", "Those, plus application, user and content"],
+["A rule reads like", "10.20.0.0/16 to any, TCP 443", "Finance group to the payroll application"],
+["Sees encrypted content", "No", "Only with decryption turned on"],
+["Threat scanning", "Needs a separate device", "Usually built in, often licensed separately"],
+["Effort to run", "Lower", "Higher: applications, profiles and decryption need upkeep"]
+]} />
+
+The term is a marketing name that stuck. NIST's 2009 firewall guide has no such category. It describes the ingredients separately, as stateful inspection, application firewalls and unified threat management. Today most business firewalls sold are described as next-generation, so the name tells you less than the feature list.
+
+## An example
+
+A company wants staff to use its approved file-sharing service and no other. Both the approved service and the rest run over HTTPS on port 443.
+
+A traditional firewall has to allow port 443 to everything or chase lists of addresses. A next-generation firewall can have one rule that allows the approved application for staff, and another that blocks the file-sharing category.
+
+## What mistakes do teams make with an NGFW?
+
+- **Running it like an old one.** Rules moved across from a previous firewall often still match on port only. The new features are paid for and unused.
+- **Leaving inspection off.** A rule that allows an application with no security profile attached allows it without scanning.
+- **Expecting threat scanning without decryption.** If most traffic is encrypted, the scanner sees very little of it.
+
+The [guide to Palo Alto firewall rules](/vendors/palo-alto/security-rules/) shows an application-based rule step by step.
+
+## Related terms
+
+- **Stateful inspection:** tracking each connection, so that replies to an allowed request are let back in.
+- **Application control:** allowing or blocking by application instead of port.
+- **Intrusion prevention (IPS):** spotting and blocking known attack patterns in allowed traffic.
+- **Unified threat management (UTM):** an older name for several security functions in one device.

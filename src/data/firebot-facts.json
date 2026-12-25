@@ -1,0 +1,99 @@
+{
+  "brand": "Firebot AI",
+  "legal_name": "FIREBOT Technologies Ltd",
+  "city": "London",
+  "org_id": "https://www.firebot.co.uk/#organization",
+  "logo": "https://www.firebot.co.uk/wp-content/uploads/2026/02/Firebot-Logo-zoom.png",
+  "one_line": "Firebot AI makes firewall changes autonomously, safely and with a full audit trail, from ticket to deployment.",
+  "category": "Autonomous firewall change management",
+  "vendors": [
+    "Cisco",
+    "HPE/Juniper",
+    "Palo Alto Networks",
+    "Fortinet",
+    "Arista"
+  ],
+  "www": "https://www.firebot.co.uk",
+  "links": {
+    "demo": {
+      "planned": "https://www.firebot.co.uk/demo/",
+      "planned_ready": false,
+      "current": "https://www.firebot.co.uk/contact-us/"
+    },
+    "pilot": {
+      "planned": "https://www.firebot.co.uk/pilot/",
+      "planned_ready": false,
+      "current": "https://www.firebot.co.uk/contact-us/"
+    },
+    "trust": {
+      "planned": "https://www.firebot.co.uk/trust/",
+      "planned_ready": false,
+      "current": "https://www.firebot.co.uk/product/"
+    },
+    "privacy": {
+      "planned": "https://www.firebot.co.uk/privacy/",
+      "planned_ready": false,
+      "current": "https://www.firebot.co.uk/privacy-policy/"
+    },
+    "about": {
+      "planned": "https://www.firebot.co.uk/about/",
+      "planned_ready": false,
+      "current": "https://www.firebot.co.uk/about-us/"
+    },
+    "product": {
+      "planned": "https://www.firebot.co.uk/product/",
+      "planned_ready": true,
+      "current": "https://www.firebot.co.uk/product/"
+    },
+    "sandbox": {
+      "planned": "https://demo.firebot.co.uk/",
+      "planned_ready": true,
+      "current": "https://demo.firebot.co.uk/"
+    }
+  },
+  "links_checked": "2026-12-25",
+  "published_statements": {
+    "note": "Statements Firebot AI already makes on its own site. Pages may repeat these with a link. Anything else needs sign-off.",
+    "modelling": {
+      "text": "models a proposed policy against the existing rule set before production, surfacing conflicts, redundancies and least-privilege violations",
+      "source": "https://www.firebot.co.uk/product/"
+    },
+    "audit": {
+      "text": "logs change requests, approval decisions and deployments with timestamps and user attribution",
+      "source": "https://www.firebot.co.uk/faq/"
+    },
+    "rollback": {
+      "text": "captures a configuration snapshot before every change so the change can be rolled back",
+      "source": "https://www.firebot.co.uk/faq/"
+    },
+    "pricing": {
+      "text": "pay-per-change SaaS model",
+      "source": "https://www.firebot.co.uk/product/"
+    },
+    "delivery": {
+      "text": "delivered as SaaS and listed on Google Cloud Marketplace and Microsoft Marketplace",
+      "source": "https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/"
+    },
+    "itsm": {
+      "text": "ITSM integration connects the service request to deployment",
+      "source": "https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/"
+    },
+    "approval": {
+      "text": "every change goes through an approval step; low-risk changes can be approved automatically and high-risk ones are flagged for human review",
+      "source": "https://www.firebot.co.uk/faq/ and https://www.firebot.co.uk/press-release/firebot-on-google-marketplace/"
+    }
+  },
+  "to_confirm": [
+    "vendor list: www FAQ includes Check Point, product pages do not",
+    "named ITSM integrations (ServiceNow, Jira Service Management)",
+    "named customers or design partners",
+    "certifications",
+    "data handling and hosting",
+    "pilot scope",
+    "a second person as reviewer, and a compliance reviewer",
+    "CRM and lead endpoint"
+  ],
+  "company_number": "17449421",
+  "registered_office": "37a Plough Lane, Purley, CR8 3QJ",
+  "company_source": "https://find-and-update.company-information.service.gov.uk/company/17449421 (read 2026-12-25)"
+}

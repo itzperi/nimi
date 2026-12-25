@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import AnswerBox from '../components/AnswerBox.astro';
+import CTABand from '../components/CTABand.astro';
+import RuleOrder from '../components/RuleOrder.astro';
+import { pageByUrl } from '../lib/content';
+import { hubSchema } from '../lib/schema';
+const title = 'Firewall change management guides | Firebot AI';
+const description = 'Practical guides, free templates and vendor how-tos for requesting, approving, reviewing, cleaning up and proving firewall changes.';
+const jobs = [
+  ['Get ready for an audit', ['/templates/firewall-audit-checklist/', '/guides/audit-evidence-firewall-changes/', '/compliance/pci-dss-firewall/', '/compliance/nist-800-41/', '/templates/firewall-audit-evidence-pack/']],
+  ['Handle a change request', ['/templates/firewall-change-request/', '/guides/firewall-change-request-process/', '/guides/firewall-best-practices/']],
+  ['Review and clean up rules', ['/guides/firewall-rule-review/', '/guides/firewall-rule-cleanup/', '/templates/firewall-rule-cleanup-playbook/']],
+  ['Work on a specific firewall', ['/vendors/cisco/asa-access-lists/', '/vendors/fortinet/firewall-policy/', '/vendors/palo-alto/security-rules/', '/glossary/next-generation-firewall/']],
+  ['Decide how far to automate', ['/learn/what-is-nspm/', '/learn/automation-vs-autonomy/', '/learn/agentic-ai-network-security/', '/learn/how-autonomous-changes-stay-safe/']],
+  ['Choose a tool', ['/compare/firebot-vs-tufin/', '/compare/tufin-vs-algosec-vs-firemon/', '/compare/skybox-alternatives/']],
+] as [string, string[]][];
+const live = [];
+for (const [name, urls] of jobs) { const p = (await Promise.all(urls.map(pageByUrl))).filter(Boolean) as any[]; if (p.length) live.push({ name, p }); }
+const flat = live.flatMap((j) => j.p.map((p: any) => ({ url: p.url, name: p.entry.data.h1 })));
+---
+<Base title={title} description={description} path="/" og="home" sticky="tpl_audit_checklist" schema={hubSchema('/', 'Firewall change management guides', description, [{ name: 'Home', url: '/' }], flat)}>
+<div class="wrap">
+  <div class="hero"><div>
+    <h1>Firewall change management guides</h1>
+    <AnswerBox text="Firewall change management is the process of requesting, checking, approving, building, testing and recording every change to a firewall rule. These guides explain each step for the engineers and security leads who own it, with free templates, vendor instructions checked against current documentation, and the evidence auditors usually ask to see." />
+    <CTABand size="small" primary="tpl_audit_checklist" cluster="hub" />
+  </div><RuleOrder /></div>
+  <div class="jobs">{live.map((j) => <section><h2>{j.name}</h2><ul class="list">{j.p.map((p: any) => <li><a href={p.url}>{p.entry.data.h1}</a><p>{p.entry.data.summary}</p></li>)}</ul></section>)}</div>
+</div>
+<CTABand size="band" primary="tpl_audit_checklist" secondary="pilot" cluster="hub" />
+</Base>

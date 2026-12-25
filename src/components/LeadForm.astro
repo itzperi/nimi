@@ -1,0 +1,21 @@
+---
+import { wwwLink, PREVIEW } from '../lib/content';
+interface Props { kind?: 'download' | 'newsletter'; asset?: string; file?: string; label?: string; heading?: string; nextText?: string; nextHref?: string }
+const { kind = 'download', asset = '', file = '', label = 'Send me the file', heading = 'Get the editable file' } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
+const id = kind === 'newsletter' ? 'nl' : 'dl';
+---
+<form class="lead" id={`${id}-form`} data-form={kind} data-asset={asset} data-endpoint={endpoint} method="post" action={endpoint || undefined}>
+  <h2 id={`${id}-heading`}>{heading}</h2>
+  {PREVIEW && !endpoint && <p><strong>Review copy:</strong> this form is not connected to the CRM yet.</p>}
+  <label for={`${id}-email`}>Work email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+  <label for={`${id}-first`}>First name</label><input id={`${id}-first`} name="first_name" autocomplete="given-name" required={kind === 'download'} />
+  {kind === 'download' && <><label for={`${id}-company`}>Company</label><input id={`${id}-company`} name="company" autocomplete="organization" required />
+  <label class="check"><input type="checkbox" name="newsletter" /> <span>Also send me one practical firewall email a month. I can unsubscribe at any time.</span></label></>}
+  <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <small>{kind === 'download' ? 'FIREBOT Technologies Ltd uses these details to send you the file and to see which templates are useful. It only sends marketing email if you tick the box.' : 'FIREBOT Technologies Ltd uses these details to send the newsletter. You will get one email asking you to confirm before anything else is sent.'} See the <a href={wwwLink('privacy')}>privacy policy</a>.</small>
+  <button class="btn" type="submit">{label}</button><div role="status" aria-live="polite"></div>
+</form>
+<div class="note" hidden tabindex="-1">{kind === 'download'
+  ? <><p><strong>Thank you.</strong> <a href={file} download>Download the file now</a>.</p><p>Next: <a href={wwwLink('pilot', 'thank-you', asset)} data-cta="pilot" data-event="pilot_click">ask for a free firewall rule review</a>.</p></>
+  : <p><strong>One more step.</strong> Open the email we just sent and confirm your address.</p>}</div>

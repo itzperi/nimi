@@ -1,0 +1,11 @@
+---
+import { slugOf, tagOwn } from '../lib/content';
+/** rows: [label, ...cells]; a cell is a string or { t: text, u: source URL }. */
+interface Cell { t: string; u?: string }
+interface Props { caption: string; read?: string; head: string[]; rows: (string | Cell)[][] }
+const { caption, read, head, rows } = Astro.props;
+const c = (x: string | Cell) => (typeof x === 'string' ? { t: x } : x) as Cell;
+---
+<div class="scroll" tabindex="0" role="region" aria-label={caption}><table><caption>{caption}{read && ` Facts as read on ${read}.`}</caption>
+<thead><tr>{head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+<tbody>{rows.map((r) => <tr>{r.map(c).map((x, i) => i === 0 ? <th scope="row">{x.t}</th> : <td>{x.t}{x.u && <> <a href={tagOwn(x.u, 'competitor', slugOf(Astro.url.pathname))} rel="nofollow noopener" aria-label={`Source: ${x.u.replace('https://', '')}`}>Source</a></>}</td>)}</tr>)}</tbody></table></div>

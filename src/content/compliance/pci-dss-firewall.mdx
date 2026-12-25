@@ -1,0 +1,99 @@
+---
+title: "PCI DSS firewall requirements explained | Firebot AI"
+h1: "PCI DSS firewall requirements: Requirement 1 explained"
+description: "PCI DSS firewall requirements in v4.0.1, explained by number: rule standards, change control, six-month reviews and the evidence teams keep."
+primary_keyword: pci dss firewall requirements
+secondary_keywords: [pci dss requirement 1, pci firewall rule review, pci dss 1.2.7]
+cluster: compliance
+funnel_stage: mofu
+answer: "The PCI DSS firewall requirements sit in Requirement 1, which asks organisations to install and maintain network security controls, such as firewalls, that protect the cardholder data environment. In practice that means documented rules, a formal change process, regular rule reviews, and evidence that changes were approved and tested."
+applies_to: "PCI DSS v4.0.1, June 2024"
+summary: "Requirement 1 by number, and the evidence teams keep for each."
+sources:
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "Firebot AI FAQ", url: "https://www.firebot.co.uk/faq/", date_read: 2026-12-25 }
+related: [/compliance/nist-800-41/, /guides/audit-evidence-firewall-changes/, /guides/firewall-rule-review/]
+cta_primary: tpl_audit_evidence
+cta_secondary: pilot
+needs: ["Compliance reviewer to check every paraphrase against the PCI SSC original (drafted from a copy of v4.0.1 hosted by a university)", "Compliance reviewer to decide whether to add longer quotations, within the PCI SSC's terms of use"]
+faq:
+  - q: "Does PCI DSS still use the word firewall?"
+    a: "Version 4 uses the wider term network security controls, or NSCs. Firewalls are the most common example, and the term also covers other technologies that control traffic between networks, such as cloud security groups."
+  - q: "How often does PCI DSS require firewall rule reviews?"
+    a: "At least once every six months, under requirement 1.2.7. The review should confirm that each configuration is still relevant and effective, and lead to changes where it is not."
+  - q: "Does PCI DSS require a ticket for every firewall change?"
+    a: "It does not name a ticketing system. It asks for changes to follow a change control process that records the reason, impact, approval, testing and a plan for failure. A ticket is the usual way to show that."
+  - q: "Will a tool make us PCI DSS compliant?"
+    a: "No. A tool can enforce steps and keep records. Whether your organisation meets the standard depends on scope, people and process, and your assessor decides."
+author: nimit-shishodia
+reviewed_by: tbc-compliance
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+<Note>
+
+This page explains Requirement 1 in our own words and gives the requirement numbers so you can read the official text beside it. The standard is free from the [PCI Security Standards Council](https://www.pcisecuritystandards.org/document_library/). This is not legal or audit advice.
+
+</Note>
+
+## What does PCI DSS Requirement 1 say about firewalls?
+
+Requirement 1 has five parts. Most firewall work falls under 1.2, on configuring and maintaining the controls, and 1.3, on restricting traffic to and from the cardholder data environment (CDE).
+
+<CompareTable caption="The requirements that affect firewall rules most, paraphrased from PCI DSS v4.0.1" head={["Number", "What it asks for", "What that means in practice"]} rows={[
+["1.2.1", "Configuration standards for rulesets exist, are applied and are kept up to date", "A written standard for how rules are built, and rules that follow it"],
+["1.2.2", "Changes to connections and firewall configurations go through the 6.5.1 change control process", "No changes outside the process"],
+["1.2.3", "An accurate network diagram is maintained", "The diagram matches what is there now"],
+["1.2.5", "Allowed services, protocols and ports are identified, approved and have a business need", "A register you can compare with the rule base"],
+["1.2.6", "Insecure services that are in use have security features that reduce the risk", "A reason and a mitigation for each"],
+["1.2.7", "Configurations are reviewed at least every six months", "Dated reviews with outcomes"],
+["1.3.1", "Inbound traffic to the CDE is limited to what is necessary, and the rest is denied", "Narrow allows and a deny"],
+["1.3.2", "Outbound traffic from the CDE is limited in the same way", "Outbound rules get the same care as inbound"]
+]} />
+
+On reviews, the wording is worth knowing. Requirement 1.2.7 says configurations are to be "reviewed at least once every six months to confirm they are relevant and effective". A review that only confirms the rules exist does not answer that.
+
+## What does the change control process have to include?
+
+Requirement 1.2.2 points to 6.5.1, which covers changes to all system components in production. For a firewall change, that means a record of:
+
+1. Why the change is being made, and what it is
+2. Its effect on security
+3. Approval by someone with the authority to give it
+4. Testing that it does not harm security
+5. What to do if it fails, so the system returns to a secure state
+
+The [firewall change request template](/templates/firewall-change-request/) has a field for each.
+
+## What do assessors usually ask for?
+
+Expect requests like these. Your assessor's list may differ.
+
+- The ruleset standard and the current network diagram
+- An export of the rules on each firewall in scope
+- The list of approved services, protocols and ports
+- A sample of firewall changes, each with its ticket
+- The last two rule reviews, with what was changed as a result
+- An explanation of any rule with "any" in it that touches the CDE
+
+<CTABand />
+
+## A checklist for Requirement 1
+
+- [Every in-scope firewall](/templates/firewall-audit-checklist/) is on the diagram and in the asset list
+- Every allow rule into or out of the CDE matches an entry in the approved services list
+- Every rule has an owner and a ticket
+- Rules end in a deny, and outbound traffic is restricted too
+- The last two reviews are no more than six months apart, with dated records
+- Each sampled change shows reason, impact, approval, test and rollback
+- Changes in the device log all have tickets
+
+## How do teams keep evidence for each change?
+
+The simplest arrangement is one ticket per change with everything attached, the ticket number in the rule comment, and one list for the audit period. The [evidence guide](/guides/audit-evidence-firewall-changes/) describes the seven records to keep and how to deal with older changes that have none.
+
+## How does an automatic audit trail help?
+
+It removes the gap between doing the change and recording it. Firebot AI states that it [logs change requests, approval decisions and deployments](https://www.firebot.co.uk/faq/) with timestamps and user attribution, which are records an assessor may ask to see. It does not decide your scope, write your standard or make you compliant.

@@ -1,0 +1,24 @@
+{
+  "columns": ["Evidence", "What it should show", "Usual source", "Relates to"],
+  "groups": [
+    { "name": "Per change", "rows": [
+      ["Change request", "Who asked, what for, and the business reason", "Ticketing system", "PCI DSS 6.5.1, change described with its reason"],
+      ["Impact assessment", "What the change does to security, in a sentence or more", "Ticket or risk form", "PCI DSS 6.5.1, security impact recorded"],
+      ["Approval record", "Named approver, date and time, before the change was made", "Ticket workflow history", "PCI DSS 6.5.1, authorised approval on record"],
+      ["Before and after configuration", "The exact lines that changed", "Configuration backup or diff", "NIST SP 800-41 5.5: log of ruleset changes"],
+      ["Test result", "Intended traffic works and other traffic does not", "Ticket attachment", "PCI DSS 6.5.1, change tested"],
+      ["Rollback plan", "Steps to return to a secure state", "Ticket", "PCI DSS 6.5.1, plan for a failed change"]
+    ] },
+    { "name": "Per review", "rows": [
+      ["Rule review record", "Date, scope, reviewers and decision for each rule", "Review workbook", "PCI DSS 1.2.7, six-monthly review"],
+      ["Removal tickets", "Rules the review found unnecessary, and when they went", "Ticketing system", "Cyber Essentials v3.3, removing rules no longer needed"],
+      ["Changes since the last review", "Who made each change and under what circumstances", "Device log compared with tickets", "NIST SP 800-41 5.5: examination of all changes since the last regular review"]
+    ] },
+    { "name": "Standing documents", "rows": [
+      ["Firewall policy", "How inbound and outbound traffic should be handled", "Policy library", "NIST SP 800-41: create a firewall policy"],
+      ["Approved services register", "Every allowed service, protocol and port with its business need", "Register or export", "PCI DSS 1.2.5"],
+      ["Ruleset configuration standard", "How rules are built and maintained", "Policy library", "PCI DSS 1.2.1"],
+      ["Administrator list", "Named people with change rights", "Firewall export", "NIST SP 800-41 5.5: restrictions on who can make changes"]
+    ] }
+  ]
+}

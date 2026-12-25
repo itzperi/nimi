@@ -1,0 +1,43 @@
+{
+  "columns": ["Check", "Why it matters", "Evidence to keep", "Reference"],
+  "groups": [
+    { "name": "Rule base hygiene", "rows": [
+      ["Every rule has an owner and a business reason", "A rule nobody owns cannot be reviewed", "Rule export with owner and reason columns filled", "PCI DSS 1.2.5"],
+      ["Rules with no hits in the review period are listed", "Unused access is risk with no benefit", "Hit count export with the date counters were last reset", "NIST SP 800-41 5.5"],
+      ["Shadowed rules are identified", "A rule that can never match hides what the policy really does", "List of rule pairs: shadowing and shadowed", "NIST SP 800-41 5.5"],
+      ["Redundant rules are identified", "Duplicates make every later change harder to read", "List of duplicates with the rule that stays", "NIST SP 800-41 5.5"],
+      ["Rules with any as source, destination or service are justified or narrowed", "Broad rules allow traffic nobody asked for", "Justification or a change ticket for each one", "PCI DSS 1.3.1, 1.3.2"],
+      ["Temporary rules past their end date are removed", "Temporary access tends to become permanent", "List of expired rules and their removal tickets", "Cyber Essentials v3.3, Firewalls"],
+      ["The rule base ends in an explicit or implicit deny", "Traffic nobody approved should be blocked", "Export showing the final rule and default action", "NIST SP 800-41 section 4"],
+      ["Unused address and service objects are listed", "Stale objects get reused by mistake", "Object usage report", "Good practice"]
+    ] },
+    { "name": "Change control", "rows": [
+      ["Every sampled change has a ticket", "Without one, nobody can say why the rule exists", "Sample of changes matched to ticket IDs", "PCI DSS 1.2.2, 6.5.1"],
+      ["Each ticket records the reason and the security impact", "Reviewers need both to approve sensibly", "Ticket export showing both fields", "PCI DSS 6.5.1"],
+      ["Approval came from an authorised person before the change", "Approval after the fact is not control", "Approver name and timestamps for approval and change", "PCI DSS 6.5.1"],
+      ["The person who approved is not the person who built it", "One person should not control the whole path", "Requester, approver and implementer per change", "Good practice"],
+      ["Each change was tested and the result recorded", "Shows the rule does what was asked and no more", "Test steps and results on the ticket", "PCI DSS 6.5.1"],
+      ["Each change had a rollback plan", "Shortens an outage when something breaks", "Rollback steps and the saved configuration reference", "PCI DSS 6.5.1"],
+      ["Emergency changes were reviewed afterwards", "Emergencies are where controls get skipped", "Emergency change list with review dates", "Good practice"],
+      ["Changes on the device match the tickets", "Finds changes made outside the process", "Device change log compared with the ticket list", "NIST SP 800-41 5.5"]
+    ] },
+    { "name": "Access and administration", "rows": [
+      ["Administrators use named accounts", "Shared accounts break the audit trail", "Admin account export", "Good practice"],
+      ["Multi-factor authentication protects admin access", "Firewall admin access opens everything behind it", "Authentication settings export", "Good practice"],
+      ["The admin interface is not reachable from the internet, or the need is documented and protected", "Exposed admin interfaces are a common way in", "Interface and management access settings", "Cyber Essentials v3.3, Firewalls"],
+      ["Leavers and role changes are reflected in admin accounts", "Old accounts keep their rights until removed", "Admin list compared with the HR leaver list", "Good practice"]
+    ] },
+    { "name": "Logging and monitoring", "rows": [
+      ["Deny and sensitive allow rules are logged", "Without logs an incident cannot be reconstructed", "Log settings per rule", "NIST SP 800-41 5.5"],
+      ["Logs go to a separate system", "Someone who controls the firewall should not control its logs", "Log forwarding settings and a sample event", "Good practice"],
+      ["Configuration changes raise an alert or a report", "Finds unplanned changes in days, not at the next audit", "A sample alert or report", "Good practice"],
+      ["Clocks are synchronised", "Timestamps only line up if the clocks do", "Time source settings", "Good practice"]
+    ] },
+    { "name": "Compliance evidence", "rows": [
+      ["Rule reviews happened on schedule", "PCI DSS sets at least once every six months for in-scope firewalls", "Dated review records with names and outcomes", "PCI DSS 1.2.7"],
+      ["Allowed services, protocols and ports are listed with a business need", "This is the list an assessor compares with the rule base", "Approved services register", "PCI DSS 1.2.5"],
+      ["Findings from the last audit are closed or tracked", "Repeat findings suggest the process is not working", "Finding log with owners and dates", "Good practice"],
+      ["Firewall configurations are backed up and a restore has been tested", "A backup nobody has restored is a guess", "Backup log and last restore test", "NIST SP 800-41 5.5"]
+    ] }
+  ]
+}

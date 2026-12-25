@@ -1,0 +1,28 @@
+{
+  "columns": ["Field", "What to write", "Example (fictional data)"],
+  "groups": [
+    { "name": "Who and why", "rows": [
+      ["Request ID and date", "The ticket number and the day it was raised", "CHG-10482, 12 January 2027"],
+      ["Requester and team", "The person who needs the access, not the person typing", "A. Example, Payments Platform"],
+      ["Business justification", "What stops working without this change", "New reporting service must read settlement data overnight"],
+      ["Ticket link", "Link to the project, incident or parent request", "PROJ-2210"]
+    ] },
+    { "name": "What", "rows": [
+      ["Source", "IP address or object, network and zone", "10.20.14.8 (rpt-app-01), zone APP"],
+      ["Destination", "IP address or object, network and zone", "10.50.4.10 (settle-db-01), zone DATA"],
+      ["Service and port", "Protocol and port, or the application", "TCP 5432 (PostgreSQL)"],
+      ["Duration", "Permanent, or temporary with an end date", "Temporary, ends 31 March 2027"]
+    ] },
+    { "name": "Risk and approval", "rows": [
+      ["Risk rating and reason", "Low, medium or high, and one sentence on why", "Medium: opens a path into the data zone from one named host"],
+      ["Compliance impact", "Which scopes the change touches", "None: neither zone holds card data"],
+      ["Approver", "Name, role and date of approval", "B. Sample, Network Security Lead, 13 January 2027"],
+      ["Implementation window", "Start, end and time zone", "14 January 2027, 21:00 to 21:30 GMT"]
+    ] },
+    { "name": "Test, undo, verify", "rows": [
+      ["Test steps", "What proves it works, and what proves it is not too wide", "Connect from rpt-app-01 on 5432: succeeds. Connect from rpt-app-02: refused"],
+      ["Rollback steps", "Exact steps to return to the previous state", "Disable rule CHG-10482, restore config backup of 14 January 20:45"],
+      ["Post-change verification", "Who checked, when, and what they saw", "C. Placeholder, 14 January 21:20: both tests passed, rule logging"]
+    ] }
+  ]
+}

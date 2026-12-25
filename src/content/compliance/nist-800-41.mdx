@@ -1,0 +1,91 @@
+---
+title: "NIST 800-41 firewall guidance explained | Firebot AI"
+h1: "NIST 800-41 firewall guidance, explained"
+description: "What NIST SP 800-41 Rev. 1 says about firewall policy, deny by default, rule changes and reviews, quoted, and how to apply 2009 guidance today."
+primary_keyword: nist 800-41 firewall
+secondary_keywords: [nist sp 800-41, nist firewall guidelines]
+cluster: compliance
+funnel_stage: mofu
+answer: "NIST 800-41 is the US guide to firewalls and firewall policy, last revised in September 2009. It recommends writing a firewall policy, blocking traffic that is not expressly permitted, managing rule changes through a formal process, reviewing rules at regular intervals and keeping a log of every decision and change."
+applies_to: "NIST SP 800-41 Revision 1, September 2009"
+summary: "What the guide says about policy, changes and reviews, quoted."
+sources:
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "NIST CSRC publication page for SP 800-41 Rev. 1", url: "https://csrc.nist.gov/pubs/sp/800/41/r1/final", date_read: 2026-12-25 }
+related: [/compliance/pci-dss-firewall/, /guides/firewall-best-practices/, /guides/firewall-rule-review/]
+cta_primary: tpl_audit_evidence
+cta_secondary: pilot
+faq:
+  - q: "Is NIST SP 800-41 mandatory?"
+    a: "It is guidance. US federal agencies use NIST publications as part of their security programmes, and other organisations follow it by choice or because a contract or framework refers to it. Check what your own obligations say."
+  - q: "Is NIST SP 800-41 out of date?"
+    a: "The products it describes have moved on since 2009, and it says little about cloud or application-aware firewalls. Its advice on policy, change control and review does not depend on the technology and still holds."
+  - q: "What is the difference between SP 800-41 and SP 800-53?"
+    a: "SP 800-41 is a guide to one technology, firewalls. SP 800-53 is a catalogue of security controls across a whole organisation. An auditor is more likely to test you against controls, and SP 800-41 helps you explain how your firewalls meet them."
+author: nimit-shishodia
+reviewed_by: tbc-compliance
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What does NIST SP 800-41 cover?
+
+The full title is *Guidelines on Firewalls and Firewall Policy*, Revision 1, by Karen Scarfone and Paul Hoffman. It explains types of firewall, where to place them, how to write a firewall policy, and how to plan, configure, test, deploy and manage them. For anyone running rules day to day, sections 4 (policy) and 5.5 (manage) are the ones to read.
+
+NIST publications are US government works, so the passages below are quoted directly.
+
+## What does it say about firewall policy?
+
+On default behaviour, section 4:
+
+> Generally, firewalls should block all inbound and outbound traffic that has not been expressly permitted by the firewall policy [...]
+
+It calls this practice deny by default and gives the reason: it "decreases the risk of attack and can also reduce the volume of traffic carried on the organization's networks."
+
+**In practice:** write down which traffic is allowed and why, before writing rules. The rules carry out the policy. If the only policy is the rule base, nobody can say whether a rule is wrong.
+
+## What does it say about changing rules?
+
+Section 5.5:
+
+> Changes to firewall rulesets or policies impact security and should be managed as part of a formal configuration management process.
+
+And on records:
+
+> At a minimum, a log should be kept of all policy decisions and ruleset changes [...]
+
+It also recommends commenting each rule wherever practical, and restricting who can make changes.
+
+**In practice:** a [change request process](/guides/firewall-change-request-process/), a ticket number in each rule, and named administrator accounts.
+
+## What does it say about rule reviews?
+
+> It is best to review the firewall policy at regular intervals so that such reviews do not only happen during policy or security audits (or, worse, only during emergencies).
+
+Each review "should include a detailed examination of all changes since the last regular review, particularly who made the changes and under what circumstances." It gives no fixed interval. It does suggest occasional audits by people outside the normal review team.
+
+**In practice:** set a date, keep a record, and compare the device's change log with your tickets as part of the [rule review](/guides/firewall-rule-review/).
+
+<CTABand />
+
+## What evidence shows you follow it?
+
+<CompareTable caption="NIST SP 800-41 recommendations and the records teams usually keep" head={["Recommendation", "Section", "Usual evidence"]} rows={[
+["Create a firewall policy", "Executive Summary, 4", "Approved policy document with an owner and date"],
+["Deny by default", "4", "Rule export showing the default action"],
+["Formal process for changes", "5.5", "Sample of changes with tickets and approvals"],
+["Log of decisions and changes", "5.5", "Change log linked to the firewall"],
+["Comments on rules", "5.5", "Export with the comment column filled"],
+["Regular reviews", "5.5", "Dated review records and resulting changes"],
+["Testing that rules work as expected", "5.5", "Test plan and results"],
+["Regular backups of rulesets", "5.5", "Backup log and a restore test"]
+]} />
+
+## How should you apply 2009 guidance today?
+
+Keep the process advice and update the technology. Three things to add:
+
+- **Cloud controls.** Security groups and cloud firewalls are firewalls for this purpose. Bring them into the same policy, change process and review.
+- **Application-aware rules.** A [next-generation firewall](/glossary/next-generation-firewall/) can match on application and user, so a policy can say more than address and port.
+- **Automation.** The guide mentions tools that look for redundant or missing rules and suggests using them in regular reviews. Current tools go further, and some make the change as well. The need for a formal process and a log applies to them too.

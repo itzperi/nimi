@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { allPages, SECTIONS, isPublished } from '../lib/content';
+import sections from '../data/sections.json';
+const pages = await allPages();
+const hubs = [];
+for (const s of SECTIONS) if (await isPublished(`/${s}/`)) hubs.push({ url: `/${s}/`, name: sections[s].h1 });
+---
+<Base title="Page not found | Firebot AI" description="That page does not exist. Search the Firebot AI firewall guides or pick a section." path="/404/" noindex>
+<div class="wrap"><h1>That page does not exist</h1><p>The address may have changed. Type a word to narrow the list, or pick a section.</p>
+<form class="lead" role="search" onsubmit="return false"><label for="find">Search the guides</label><input id="find" type="search" placeholder="For example: cleanup" /><p id="find-none" role="status"></p></form>
+<ul class="list" data-find>{[...hubs, ...pages.map((p) => ({ url: p.url, name: p.entry.data.h1 }))].map((x) => <li><a href={x.url}>{x.name}</a></li>)}</ul></div>
+</Base>

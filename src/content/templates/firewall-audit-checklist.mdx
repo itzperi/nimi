@@ -1,0 +1,79 @@
+---
+title: "Firewall audit checklist: free template | Firebot AI"
+h1: "Firewall audit checklist"
+description: "A free firewall audit checklist: 28 checks on rules, change control, access, logging and evidence. Read it all here or get the spreadsheet."
+primary_keyword: firewall audit checklist
+secondary_keywords: [firewall audit template, firewall security audit checklist]
+cluster: audit
+funnel_stage: tofu
+answer: "A firewall audit checklist is a list of the checks a security team runs to confirm its firewall rules, change process and logging are safe and meet compliance needs. This checklist covers rule review, change control, access, logging and audit evidence, and is free to download as a spreadsheet."
+summary: "28 checks with the reason for each and the evidence to keep."
+asset: firewall-audit-checklist.xlsx
+sources:
+  - { title: "PCI DSS v4.0.1, June 2024, PCI Security Standards Council document library", url: "https://www.pcisecuritystandards.org/document_library/", date_read: 2026-12-25 }
+  - { title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, September 2009", url: "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf", date_read: 2026-12-25 }
+  - { title: "NCSC, Cyber Essentials: Requirements for IT Infrastructure v3.3, April 2026", url: "https://www.ncsc.gov.uk/files/cyber-essentials-requirements-for-it-infrastructure-v3-3.pdf", date_read: 2026-12-25 }
+related: [/guides/firewall-rule-review/, /guides/audit-evidence-firewall-changes/, /templates/firewall-audit-evidence-pack/]
+cta_primary: pilot
+cta_secondary: tpl_audit_evidence
+faq:
+  - q: "How long does a firewall audit take?"
+    a: "It depends mostly on how easy it is to match rules to tickets. If every rule carries a ticket number, the work is checking. If not, most of the time goes on finding out who asked for each rule and whether they still need it."
+  - q: "Who should carry out a firewall audit?"
+    a: "Someone who does not make the changes day to day. NIST SP 800-41 suggests occasional ruleset audits by people outside the normal review team, because they see the policy with fresh eyes."
+  - q: "Is this checklist enough for PCI DSS?"
+    a: "No. It covers common checks and points to the PCI DSS requirement each relates to, but the standard has more requirements than a one-page checklist can hold. Your assessor decides what evidence is sufficient."
+author: nimit-shishodia
+reviewed_by: tbc-reviewer
+published: 2026-12-25
+updated: 2026-12-25
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+## What is in the checklist?
+
+28 checks in five groups. Each one has a reason, the evidence to keep, and the control it relates to where there is a direct link. "Good practice" in the last column means the check is ours, not a quotation from a standard.
+
+- **Rule base hygiene:** unused, shadowed, redundant, broad and expired rules
+- **Change control:** tickets, approval, testing and rollback
+- **Access and administration:** named accounts, MFA and exposed admin interfaces
+- **Logging and monitoring:** what is logged, where it goes and who looks
+- **Compliance evidence:** review records, approved services and closed findings
+
+## The firewall audit checklist
+
+<TemplateTable name="audit-checklist" />
+
+<LeadForm asset="firewall-audit-checklist" file="/downloads/firewall-audit-checklist.xlsx" heading="Get the spreadsheet version" label="Get the spreadsheet" />
+
+The spreadsheet has the same 28 checks with drop-downs for status, columns for owner and evidence, a summary tab that counts results, and a filled-in example row.
+
+## How do you use it?
+
+<StepList>
+
+1. **Set the scope.** Write down which firewalls and which period you are checking. An audit of "everything" rarely finishes.
+2. **Export before you judge.** Pull the rule base, the hit counts and the change log on the same day so they agree with each other. Record when the hit counters were last reset, because a zero means little if the firewall restarted last week.
+3. **Work through one group at a time.** Start with change control. If changes cannot be matched to tickets, the rule base checks will all take longer.
+4. **Save evidence as you go.** Put the file or link in the evidence column when you mark the check, not at the end.
+5. **Turn each fail into a ticket.** Give it an owner and a date. The list of tickets is the most useful thing the audit produces.
+
+</StepList>
+
+## How often should you run it?
+
+Run the full checklist once a year and the rule base group more often. If a firewall is in scope for PCI DSS, requirement 1.2.7 sets a review at least every six months. For other firewalls, pick an interval you will keep. A review that happens twice a year beats a monthly one that is skipped.
+
+Also run the change control group after any outage or incident caused by a rule, while people remember what happened.
+
+## Which findings should you fix first?
+
+Fix what lets traffic in before what merely looks untidy:
+
+1. Admin interfaces reachable from the internet without a documented need
+2. Rules with "any" as the source from an untrusted network
+3. Temporary rules that are past their end date
+4. Changes on the device with no matching ticket
+5. Unused, shadowed and redundant rules
+
+The last group is usually the longest list and the least urgent. The [rule cleanup guide](/guides/firewall-rule-cleanup/) covers how to work through it without breaking anything.
