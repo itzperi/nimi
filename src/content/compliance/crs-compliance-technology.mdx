@@ -1,0 +1,83 @@
+---
+title: "CRS compliance technology: what to prioritise | Firebot AI"
+h1: "What features should teams prioritize in CRS compliance technology solutions?"
+description: "Features to look for in Common Reporting Standard software: self-certification, CRS 2.0 data fields, HMRC XML schema, corrections and audit records."
+primary_keyword: CRS compliance technology
+secondary_keywords: [common reporting standard software, CRS 2.0 reporting software, HMRC CRS XML]
+cluster: compliance
+funnel_stage: mofu
+answer: "In CRS compliance technology, prioritise five things: self-certification capture and validation, due diligence workflows for individuals and entities, the extra CRS 2.0 data fields, output in the amended OECD XML schema that HMRC requires from 1 January 2027, and a dated audit trail with record retention, so every reported value can be traced."
+applies_to: "UK reporting under CRS 2.0, first reporting year 2026"
+summary: "Five capabilities to test, tied to HMRC's published rules."
+sources:
+  - { title: "HMRC manual IEIM400580, CRS reporting timetable and information to report", url: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim400580", date_read: 2026-12-31 }
+  - { title: "HMRC manual IEIM404500, XML schemas", url: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim404500", date_read: 2026-12-31 }
+  - { title: "HMRC manual IEIM404510, registration", url: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim404510", date_read: 2026-12-31 }
+  - { title: "HMRC manual IEIM403120, new individual accounts", url: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim403120", date_read: 2026-12-31 }
+  - { title: "GOV.UK, automatic exchange of information for financial institutions", url: "https://www.gov.uk/guidance/automatic-exchange-of-information-financial-institutions", date_read: 2026-12-31 }
+related: [/compare/compliance-orchestration-platforms-uk/, /compliance/pci-dss-firewall/, /compliance/nist-800-41/]
+cta_primary: newsletter
+cta_secondary: newsletter
+needs: ["Tax compliance specialist to check every statement against the HMRC manual and the OECD text (the OECD consolidated text was not read)", "Founder decision: publish this page at all, since Firebot AI does not sell CRS software"]
+faq:
+  - q: "What does CRS stand for?"
+    a: "Common Reporting Standard. It is the OECD standard for the automatic exchange of financial account information between tax authorities."
+  - q: "When is the first CRS 2.0 return due?"
+    a: "The first reporting year is 2026 and HMRC requires reporting by 31 May following the reporting year, which puts the 2026 data due by 31 May 2027."
+  - q: "Do we need to file a nil return?"
+    a: "Normally not. GOV.UK says an institution that has nothing to report because it applies the $50,000 or $250,000 threshold on pre-existing accounts should submit a report."
+  - q: "Does Firebot AI provide CRS software?"
+    a: "No. Firebot AI works on firewall change management. It does not collect self-certifications or file CRS returns."
+author: nimit-shishodia
+reviewed_by: tbc-compliance
+published: 2026-12-31
+updated: 2026-12-31
+www_link: https://www.firebot.co.uk/product/
+status: review
+---
+<Note>
+
+CRS here means the OECD Common Reporting Standard, the tax reporting regime for financial institutions. Firebot AI does not sell CRS software; it works on firewall change management. This page is general information, not tax or legal advice.
+
+</Note>
+
+## Which features matter most?
+
+This order is our suggestion. The duties behind it come from HMRC's published guidance.
+
+<CompareTable caption="Features to prioritise, with a test to run on each" head={["Priority", "Feature", "Why it matters", "Ask the supplier to show"]} rows={[
+["1", "Self-certification capture and validation", { t: "New individual accounts require a self-certification", u: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim403120" }, "A missing or inconsistent form being caught at account opening"],
+["2", "Due diligence workflows", "Individuals and entities follow different procedures, as do new and pre-existing accounts", "One pre-existing entity account taken from review to outcome, with controlling persons"],
+["3", "CRS 2.0 data model", { t: "HMRC lists new items to report", u: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim400580" }, "Each new field, where it is sourced and what happens when it is blank"],
+["4", "Schema output and corrections", { t: "From 1 January 2027 HMRC needs the amended schema, including for earlier years", u: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim404500" }, "A valid test file, and a correction to a 2025 record"],
+["5", "Audit trail and retention", { t: "Records for new individual accounts are kept for five years after the account was last in a return", u: "https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim403120" }, "Who changed a value, when, and the evidence behind it"]
+]} />
+
+## What new data does CRS 2.0 ask for?
+
+HMRC lists these additions:
+
+- Whether the account is pre-existing or new
+- Whether a valid self-certification has been obtained
+- Whether the account is joint, and the number of joint holders
+- The type of financial account
+- The roles of controlling persons and equity interest holders
+
+For accounts opened before 1 January 2026, and only for reporting years 2026 and 2027, [those roles are reported only if they are in electronically searchable data](https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim400580). A good tool records which rule it applied to each account.
+
+## Which UK dates should the system handle?
+
+- **Returns:** by 31 May after the reporting year, so 2026 data is due by 31 May 2027.
+- **Registration:** by the later of 31 December 2025 or 31 January after the year in which the entity first becomes a reporting financial institution. For institutions [newly in scope in 2026](https://www.gov.uk/hmrc-internal-manuals/international-exchange-of-information/ieim404510), that is 31 January 2027.
+- **Submission service:** the old service [closed on 15 December 2026](https://www.gov.uk/guidance/automatic-exchange-of-information-financial-institutions). GOV.UK says a new one launches in phases from January 2027. Ask each supplier how it will connect.
+- **Schema:** CRS and FATCA are reported separately from 1 January 2027.
+
+## What else is worth testing?
+
+These are practical checks, not HMRC requirements:
+
+1. Load a sample of your own account data and count the rows that fail validation.
+2. Check that rules can be updated without a software release.
+3. Confirm where personal and tax data is stored and who can see it.
+4. Ask for role-based approval before a return is filed.
+5. Run last year's return through the tool and explain every difference.
