@@ -1,5 +1,5 @@
 ---
-import { wwwLink, PREVIEW } from '../lib/content';
+import { wwwLink } from '../lib/content';
 interface Props { kind?: 'download' | 'newsletter'; asset?: string; file?: string; label?: string; heading?: string; nextText?: string; nextHref?: string }
 const { kind = 'download', asset = '', file = '', label = 'Send me the file', heading = 'Get the editable file' } = Astro.props;
 const endpoint = import.meta.env.PUBLIC_LEAD_ENDPOINT || '';
@@ -7,7 +7,6 @@ const id = kind === 'newsletter' ? 'nl' : 'dl';
 ---
 <form class="lead" id={`${id}-form`} data-form={kind} data-asset={asset} data-endpoint={endpoint} method="post" action={endpoint || undefined}>
   <h2 id={`${id}-heading`}>{heading}</h2>
-  {PREVIEW && !endpoint && <p><strong>Review copy:</strong> this form is not connected to the CRM yet.</p>}
   <label for={`${id}-email`}>Work email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
   <label for={`${id}-first`}>First name</label><input id={`${id}-first`} name="first_name" autocomplete="given-name" required={kind === 'download'} />
   {kind === 'download' && <><label for={`${id}-company`}>Company</label><input id={`${id}-company`} name="company" autocomplete="organization" required />

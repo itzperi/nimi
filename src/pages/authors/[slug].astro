@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { allPages, PREVIEW } from '../../lib/content';
 import { authorSchema } from '../../lib/schema';
 export async function getStaticPaths() {
-  return (await getCollection('authors', (a) => PREVIEW || a.data.confirmed)).map((a) => ({ params: { slug: a.id }, props: { a } }));
+  return (await getCollection('authors', (a) => !a.id.startsWith('tbc-') && (PREVIEW || a.data.confirmed))).map((a) => ({ params: { slug: a.id }, props: { a } }));
 }
 const { a } = Astro.props;
 const path = `/authors/${a.id}/`;

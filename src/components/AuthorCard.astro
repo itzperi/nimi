@@ -1,9 +1,9 @@
 ---
-import { author, PREVIEW } from '../lib/content';
+import { author } from '../lib/content';
 const { by, reviewer } = Astro.props;
 const a = await author(by), r = await author(reviewer);
 ---
 <aside class="author" aria-label="Author and reviewer">
-{a?.data.confirmed ? <p>Written by <a href={`/authors/${by}/`}>{a.data.name}</a>, {a.data.role}{a.data.years ? `, ${a.data.years} years in network security` : ''}.{a.data.linkedin && <> <a href={a.data.linkedin}>LinkedIn</a></>}</p> : PREVIEW && <p>Written by: [CONFIRM: engineer name, role, years in network security, LinkedIn]</p>}
-{r?.data.confirmed ? <p>Reviewed by <a href={`/authors/${reviewer}/`}>{r.data.name}</a>, {r.data.role}.</p> : PREVIEW && <p>Reviewed by: [CONFIRM: {r?.data.role ?? 'reviewer'} name]</p>}
+{a?.data.confirmed && <p>Written by <a href={`/authors/${by}/`}>{a.data.name}</a>, {a.data.role}{a.data.years ? `, ${a.data.years} years in network security` : ''}.{a.data.linkedin && <> <a href={a.data.linkedin}>LinkedIn</a></>}</p>}
+{r?.data.confirmed && <p>Reviewed by <a href={`/authors/${reviewer}/`}>{r.data.name}</a>, {r.data.role}.</p>}
 </aside>

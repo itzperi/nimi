@@ -16,7 +16,7 @@ import TemplateTable from '../../components/TemplateTable.astro';
 import TOC from '../../components/TOC.astro';
 import UpdatedDate from '../../components/UpdatedDate.astro';
 import sections from '../../data/sections.json';
-import { allPages, human, slugOf, tagOwn, PREVIEW } from '../../lib/content';
+import { allPages, human, slugOf, tagOwn } from '../../lib/content';
 import { pageSchema } from '../../lib/schema';
 export async function getStaticPaths() {
   return (await allPages()).map((p) => ({ params: { section: p.section, slug: p.entry.id }, props: p }));
@@ -38,7 +38,6 @@ const quietType = ['compare', 'compliance'].includes(section);
   <div class="cols"><div>
     <AnswerBox text={d.answer} />
     <p class="meta"><UpdatedDate date={d.updated} />{d.applies_to && <>. Applies to {d.applies_to}</>}</p>
-    {PREVIEW && d.needs.length > 0 && <div class="note"><p><strong>Before this page can go live</strong></p><ul>{d.needs.map((n) => <li>{n}</li>)}</ul></div>}
     {section !== 'templates' && <CTABand size="small" />}
     <Content components={{ a: A, CompareTable, CTABand, LeadForm, Note, RuleOrder, StepList, TemplateTable }} />
     {d.faq.length > 0 && <FAQ items={d.faq} />}
