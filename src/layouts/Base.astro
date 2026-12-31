@@ -35,7 +35,6 @@ const ga = import.meta.env.PUBLIC_GA4_ID || '';
 </head>
 <body data-cluster={cluster} data-stage={stage}>
 <a class="skip" href="#main">Skip to content</a>
-{PREVIEW && <div class="preview-bar"><div class="wrap">Review copy. Not for publication: authors, reviewers and marked facts are still to be confirmed.</div></div>}
 <header class="site"><div class="wrap">
   <a href={wwwLink(facts.www + '/', cluster, slug)} aria-label="Firebot AI main site"><img src="/images/firebot-ai-logo.png" width="300" height="96" alt="Firebot AI" /></a>
   <nav class="main" aria-label="Guides"><ul>{nav.map((n) => <li><a href={n.url} aria-current={path.startsWith(n.url) ? 'true' : undefined}>{n.name}</a></li>)}</ul></nav>
